@@ -3,7 +3,7 @@
  *
  * On claude.ai the page gets its database from `window.claude.use("db")`.
  * This file provides the same small API, backed by:
- *   - data/places.json, data/categories.json, data/tours.json  (shared data, read-only)
+ *   - data/places.json, data/categories.json, data/tours.json, data/rankings.json  (shared data, read-only)
  *   - localStorage                                              (each visitor's own plan, under data/users/...)
  *
  * To switch to a real backend later (e.g. Firebase Firestore), replace this file with
@@ -14,7 +14,7 @@
   "use strict";
   if (window.claude && window.claude.use) return; // running on claude.ai: keep the real runtime
 
-  var SHARED = { places: "data/places.json", categories: "data/categories.json", tours: "data/tours.json" };
+  var SHARED = { places: "data/places.json", categories: "data/categories.json", tours: "data/tours.json", rankings: "data/rankings.json" };
   var LOCAL_PREFIX = "hn-walk-eat-db:";
   var LOCAL_USER = "local";
   var cache = {};

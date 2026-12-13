@@ -82,6 +82,80 @@
   "start": "08:00",
   "stops": []
  },
+ "t-mxm7f6x4": {
+  "desc": "",
+  "name": "Tour mới",
+  "order": 50,
+  "slot": "Tùy chọn",
+  "start": "08:00",
+  "stops": []
+ },
+ "t-mxm7j2tj": {
+  "desc": "",
+  "name": "Tour của tôi",
+  "order": 50,
+  "slot": "Buổi sáng",
+  "start": "08:00",
+  "stops": [
+   {
+    "id": "4700130425588139083"
+   },
+   {
+    "id": "10921402531793009654"
+   },
+   {
+    "id": "7929958813361618005"
+   },
+   {
+    "id": "8555201330318889107"
+   },
+   {
+    "id": "cx-hang-than"
+   },
+   {
+    "id": "4163347753587867196"
+   }
+  ]
+ },
+ "t-mxm7pary": {
+  "desc": "Tour mẫu hiện tại: bánh cuốn, chả rươi, Hàng Than, bún chả, ô mai Hàng Đường, cà phê Đinh, phở cuốn và góc nhậu.",
+  "kind": "custom",
+  "name": "Food tour buổi sáng (bản sao)",
+  "order": 50,
+  "slot": "Buổi sáng",
+  "start": "08:00",
+  "stops": [
+   {
+    "id": "8555201330318889107"
+   },
+   {
+    "id": "13310158936273174023",
+    "price": 80000
+   },
+   {
+    "id": "cx-hang-than"
+   },
+   {
+    "id": "4700130425588139083"
+   },
+   {
+    "id": "cx-o-mai"
+   },
+   {
+    "id": "6370511525648623661",
+    "mins": 30,
+    "price": 35000
+   },
+   {
+    "id": "12636260866169654830",
+    "mins": 30,
+    "price": 40000
+   },
+   {
+    "id": "cx-goc-nhau"
+   }
+  ]
+ },
  "t-sang-som": {
   "desc": "Đang soạn: chợ sớm, xôi, phở gánh, cà phê vỉa hè lúc phố cổ còn vắng.",
   "name": "Food tour sáng sớm",

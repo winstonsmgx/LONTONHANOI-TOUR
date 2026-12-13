@@ -1,4 +1,4 @@
-# Đi bộ & ăn Hà Nội
+# LontonHanoi: Đi bộ & ăn Hà Nội
 
 Ứng dụng lên kế hoạch và dẫn food tour đi bộ ở Hà Nội: lịch trình có giờ đến, quãng đi bộ theo đường thật, chi phí, check list khi đang đi, gợi ý quán gần nhất theo vị trí GPS, và thư viện tour mẫu.
 
@@ -10,9 +10,11 @@ Trang tĩnh, không cần bước build. Mở `index.html` qua một máy chủ 
 index.html              Trang chính (giao diện, bản đồ, tìm đường, lõi đường phố trung tâm nhúng sẵn)
 js/claude-shim.js       Lớp dữ liệu: đọc data/*.json, lưu lịch trình cá nhân vào localStorage
 js/leaflet.js           Leaflet 1.9.4 (thư viện bản đồ, giấy phép BSD-2 trong LEAFLET-LICENSE.txt)
-data/places.json        246 địa điểm (quán ăn, cà phê, chay, món lạ, tham quan, điểm tự tạo)
+data/places.json        Địa điểm (quán ăn, cà phê, chay, món lạ, tham quan, điểm tự tạo)
 data/categories.json    12 danh mục
-data/tours.json         5 tour trong thư viện
+data/tours.json         Tour trong thư viện (mẫu và tùy chỉnh)
+data/rankings.json      Bảng xếp hạng Top lựa chọn (theo "all" và từng danh mục)
+assets/                 Logo LontonHanoi (lonton-mark.png, lonton-icon.png, lonton-logo.png)
 roads/urban.json        Đường đi bộ nội đô có tên phố và mặt hồ (OpenStreetMap)
 roads/outer-major.json  Đường chính ngoại thành
 roads/outer-minor.json  Đường nhỏ ngoại thành (chỉ tải khi kéo bản đồ ra ngoại thành)

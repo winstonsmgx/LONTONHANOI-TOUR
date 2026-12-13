@@ -1,0 +1,86 @@
+{
+ "an-sang": {
+  "color": "orange",
+  "hidden": false,
+  "name": "Ăn sáng",
+  "order": 1,
+  "want": true
+ },
+ "an-vat": {
+  "color": "pink",
+  "hidden": false,
+  "name": "Ăn vặt",
+  "order": 3,
+  "want": true
+ },
+ "bia-bar": {
+  "color": "olive",
+  "hidden": false,
+  "name": "Bia & bar",
+  "order": 7,
+  "want": true
+ },
+ "bua-chinh": {
+  "color": "red",
+  "hidden": false,
+  "name": "Bữa chính",
+  "order": 2,
+  "want": true
+ },
+ "ca-phe": {
+  "color": "brown",
+  "hidden": false,
+  "name": "Cà phê",
+  "order": 5,
+  "want": true
+ },
+ "chay": {
+  "color": "green",
+  "hidden": false,
+  "name": "Chay",
+  "order": 6,
+  "want": true
+ },
+ "chua-phan-loai": {
+  "color": "ink",
+  "hidden": false,
+  "name": "Chưa phân loại",
+  "order": 99,
+  "want": false
+ },
+ "do-ngot": {
+  "color": "purple",
+  "hidden": false,
+  "name": "Đồ ngọt",
+  "order": 4,
+  "want": true
+ },
+ "mon-la": {
+  "color": "teal",
+  "hidden": false,
+  "name": "Món lạ",
+  "order": 8,
+  "want": true
+ },
+ "quoc-te": {
+  "color": "ink",
+  "hidden": false,
+  "name": "Món quốc tế",
+  "order": 9,
+  "want": true
+ },
+ "tham-quan": {
+  "color": "blue",
+  "hidden": false,
+  "name": "Tham quan",
+  "order": 10,
+  "want": true
+ },
+ "thit-cho-meo": {
+  "color": "ink",
+  "hidden": true,
+  "name": "Thịt chó/mèo",
+  "order": 11,
+  "want": false
+ }
+}

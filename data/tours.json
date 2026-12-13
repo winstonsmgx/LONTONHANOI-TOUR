@@ -1,0 +1,72 @@
+{
+ "t-buoi-chieu": {
+  "desc": "Đang soạn: đồ ngọt, ăn vặt và cà phê, kết thúc trước bữa tối.",
+  "name": "Food tour buổi chiều",
+  "order": 3,
+  "slot": "Buổi chiều",
+  "start": "14:30",
+  "stops": []
+ },
+ "t-buoi-sang": {
+  "desc": "Tour mẫu hiện tại: bánh cuốn, chả rươi, Hàng Than, bún chả, ô mai Hàng Đường, cà phê Đinh, phở cuốn và góc nhậu.",
+  "name": "Food tour buổi sáng",
+  "order": 2,
+  "slot": "Buổi sáng",
+  "start": "08:00",
+  "stops": [
+   {
+    "id": "8555201330318889107"
+   },
+   {
+    "id": "13310158936273174023",
+    "price": 80000
+   },
+   {
+    "id": "cx-hang-than"
+   },
+   {
+    "id": "4700130425588139083"
+   },
+   {
+    "id": "cx-o-mai"
+   },
+   {
+    "id": "6370511525648623661",
+    "mins": 30,
+    "price": 35000
+   },
+   {
+    "id": "12636260866169654830",
+    "mins": 30,
+    "price": 40000
+   },
+   {
+    "id": "cx-goc-nhau"
+   }
+  ]
+ },
+ "t-dem": {
+  "desc": "Đang soạn: bia hơi, đồ nướng, món nhậu và phố đi bộ cuối tuần.",
+  "name": "Food tour đêm",
+  "order": 4,
+  "slot": "Buổi tối",
+  "start": "18:30",
+  "stops": []
+ },
+ "t-mot-ngay": {
+  "desc": "Đang soạn: kết hợp điểm tham quan (Văn Miếu, Hỏa Lò, Hồ Gươm…) với các bữa ăn trong ngày.",
+  "name": "Một ngày ở Hà Nội",
+  "order": 5,
+  "slot": "Cả ngày",
+  "start": "08:00",
+  "stops": []
+ },
+ "t-sang-som": {
+  "desc": "Đang soạn: chợ sớm, xôi, phở gánh, cà phê vỉa hè lúc phố cổ còn vắng.",
+  "name": "Food tour sáng sớm",
+  "order": 1,
+  "slot": "Sáng sớm",
+  "start": "05:30",
+  "stops": []
+ }
+}

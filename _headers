@@ -1,0 +1,6 @@
+/roads/*
+  Cache-Control: public, max-age=604800
+/js/leaflet.js
+  Cache-Control: public, max-age=2592000
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate

@@ -1,11 +1,32 @@
 {
  "t-buoi-chieu": {
-  "desc": "Đang soạn: đồ ngọt, ăn vặt và cà phê, kết thúc trước bữa tối.",
+  "desc": "Cà phê, ăn vặt nhẹ rồi ăn tối quanh Hàng Gai – Hàng Điếu: cà phê trứng nhìn Hồ Gươm, bánh mì, nộm, chả cá, tráng miệng bằng chè. Có thể kết thúc ở Nê Cocktail bar nếu khách còn hứng.",
   "name": "Food tour buổi chiều",
   "order": 3,
   "slot": "Buổi chiều",
-  "start": "14:30",
-  "stops": []
+  "start": "16:00",
+  "stops": [
+   {
+    "id": "1919731521166216142",
+    "mins": 45
+   },
+   {
+    "id": "5157441610544587670",
+    "mins": 15
+   },
+   {
+    "id": "11856254927307320070",
+    "mins": 20
+   },
+   {
+    "id": "15939971771022080240",
+    "mins": 70
+   },
+   {
+    "id": "7929958813361618005",
+    "mins": 25
+   }
+  ]
  },
  "t-buoi-sang": {
   "desc": "Tour mẫu hiện tại: bánh cuốn, chả rươi, Hàng Than, bún chả, ô mai Hàng Đường, cà phê Đinh, phở cuốn và góc nhậu.",

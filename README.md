@@ -53,3 +53,36 @@ Toàn bộ việc đọc/ghi dữ liệu đi qua `js/claude-shim.js`. Thay file 
 ## Giấy phép dữ liệu
 
 Dữ liệu đường phố và mặt nước © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), giấy phép ODbL. Dòng ghi công trên bản đồ phải được giữ lại.
+
+
+## Đăng nhập Google và nhiều người dùng (Firebase)
+
+Mặc định (`js/firebase-config.js` có `firebase: null`) trang chạy chế độ chỉ xem: đọc `data/*.json`, lịch trình lưu trong trình duyệt.
+Bật Firebase để có đăng nhập Google và lưu dữ liệu cho từng người:
+
+| Dữ liệu | Ai đọc | Ai sửa |
+|---|---|---|
+| Địa điểm, danh mục, bảng xếp hạng (`places`, `categories`, `rankings`) | Mọi người | Chỉ admin |
+| Tour mẫu (`tours`) | Mọi người | Chỉ admin |
+| Tour tùy chỉnh (`data/users/<uid>/t-…`) | Chỉ chủ tour | Chỉ chủ tour |
+| Lịch trình, check list (`data/users/<uid>/state`) | Chỉ người đó | Chỉ người đó |
+
+Người dùng thường bấm "Nhân bản để tùy chỉnh" trên một tour mẫu, hoặc "Lưu thành tour", để có tour riêng. Tour mẫu không đổi.
+
+### Các bước
+
+1. Vào https://console.firebase.google.com, tạo project (gói Spark miễn phí là đủ).
+2. **Authentication › Sign-in method**: bật **Google**.
+3. **Authentication › Settings › Authorized domains**: thêm tên miền deploy (vd `lontonhanoi.pages.dev`, `lontonhanoi.vercel.app`).
+4. **Firestore Database**: tạo database (chế độ production, vùng `asia-southeast1`).
+5. **Firestore › Rules**: dán nội dung `firestore.rules`, đổi `admin_gmail@gmail.com` thành Gmail của bạn (chữ thường), bấm Publish.
+6. **Project settings › Your apps › Web (</>)**: tạo web app, chép `firebaseConfig` vào `js/firebase-config.js` (mục `firebase`), và ghi Gmail của bạn vào `admins`.
+7. Deploy lại. Mở trang, đăng nhập bằng Gmail admin: trang hỏi "Nạp dữ liệu mẫu" vì Firestore còn trống. Bấm để đưa `data/*.json` lên.
+
+Các khóa trong `firebaseConfig` là khóa công khai của web app, để trong repo được; quyền thật nằm ở `firestore.rules`.
+Thêm admin: thêm Gmail vào cả `firestore.rules` và `admins`.
+
+
+## Bot Telegram cho chế độ "Đang đi"
+
+Thư mục `telegram-bot/` là một bot Telegram, chạy trên Cloudflare Workers hoặc Vercel (`api/bot/`). Nút **Gửi lên Telegram** trong tab Đang đi gửi tour hiện tại sang bot, rồi bot dẫn tour ngay trong Telegram (thẻ từng điểm, nút Xong/Bỏ qua/Chỉ đường, tin tiến độ ghim, khoảng cách từ vị trí bạn gửi). Cách cài: `telegram-bot/README.md`.

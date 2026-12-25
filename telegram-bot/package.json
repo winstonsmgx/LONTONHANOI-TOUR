@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/run.mjs",
+    "test": "node test/run.mjs && node test/vercel.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {

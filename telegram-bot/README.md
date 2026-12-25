@@ -12,7 +12,7 @@ Trong tab **Đang đi** của LontonHanoi có nút **Gửi lên Telegram**. Bấ
 Tour gửi lên được giữ 2 ngày để mở. Tour đang chạy trong một chat được giữ 7 ngày kể từ lần bấm cuối.
 Đây là chiều app → Telegram: đánh dấu trong Telegram không tự đổi lại trong app.
 
-## Cài đặt (khoảng 10 phút, miễn phí)
+## Cách A: Cloudflare Workers (miễn phí, khoảng 10 phút)
 
 Bot chạy trên **Cloudflare Workers**, gói miễn phí là đủ.
 
@@ -37,6 +37,29 @@ Bot chạy trên **Cloudflare Workers**, gói miễn phí là đủ.
    - Bản trên claude.ai: gửi địa chỉ Worker cho Claude để lưu vào `settings/telegram` của app.
 
 Kiểm tra: mở app › Đang đi › **Gửi lên Telegram** › **Mở trong chat của tôi** › bấm Start.
+
+## Cách B: Vercel (chung chỗ với website, khoảng 10 phút)
+
+Phần bot cho Vercel nằm ở `api/bot/` của repo này, nên deploy website là có luôn bot, không cần cài công cụ gì.
+
+**Lưu ý về gói:** gói Hobby miễn phí của Vercel chỉ dành cho mục đích cá nhân, phi thương mại. Dùng cho tour có thu tiền thì cần gói Pro. Nếu muốn miễn phí, dùng Cách A; website vẫn có thể ở chỗ khác.
+
+1. **Tạo bot** với **@BotFather** (`/newbot`). Giữ token như mật khẩu.
+2. **Import repo** vào Vercel: Framework preset *Other*, không cần build command. (Đã có project rồi thì bỏ qua.)
+3. **Thêm kho lưu:** trong project, mở **Storage**, tạo **Upstash for Redis** (gói Free là đủ) và nối vào project. Vercel tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN`.
+4. **Thêm biến:** **Settings › Environment Variables**:
+
+   | Tên | Giá trị |
+   |---|---|
+   | `BOT_TOKEN` | token từ BotFather |
+   | `BOT_USERNAME` | tên bot, không có @ |
+   | `WEBHOOK_SECRET` | một chuỗi dài ngẫu nhiên, chỉ chữ, số, _ và - |
+
+5. **Redeploy** để các biến có hiệu lực.
+6. **Nối bot:** mở `https://TEN-MIEN-CUA-BAN/api/bot/setup?key=WEBHOOK_SECRET_CỦA_BẠN`. Thấy "Webhook set. Your bot is ready." là xong. Dùng tên miền chính (production), không dùng địa chỉ preview.
+7. **Bật nút trong app:** địa chỉ bot là `https://TEN-MIEN-CUA-BAN/api/bot`. Ghi vào `js/firebase-config.js` › `telegram.worker` rồi deploy lại; với bản trên claude.ai thì gửi địa chỉ này cho Claude.
+
+Chỉ chạy bot ở một chỗ: lần mở `/setup` cuối cùng quyết định Telegram gửi tin về đâu.
 
 ## Gửi vào nhóm
 

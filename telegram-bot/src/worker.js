@@ -1,4 +1,5 @@
-// LontonHanoi on-tour Telegram bot — Cloudflare Worker.
+// LontonHanoi on-tour Telegram bot. Runs on Cloudflare Workers (this file) or
+// Vercel (../../api/bot/[action].mjs wraps this file and stores data in Upstash Redis).
 //
 // Flow: the web app's "Send to Telegram" button opens  <worker>/p#<tour snapshot>.
 // That page stores the snapshot under a short code and offers  t.me/<bot>?start=<code>.
@@ -16,19 +17,21 @@ const WALKF = 1.3, WALKKMH = 4.5, ARRIVE_M = 60;
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url);
+    // Routes go by the last part of the path, so the bot works at a site's root
+    // (Cloudflare: /p) or in a folder (Vercel: /api/bot/p).
+    const url = new URL(req.url), at = url.pathname.split("/").pop();
     try {
       if (req.method === "OPTIONS") return new Response(null, { headers: cors() });
-      if (url.pathname === "/p" && req.method === "GET") return pushPage(env);
-      if (url.pathname === "/api/push" && req.method === "POST") return await apiPush(req, env);
-      if (url.pathname === "/tg" && req.method === "POST") return await webhook(req, env);
-      if (url.pathname === "/setup" && req.method === "GET") return await setup(url, env);
+      if (at === "p" && req.method === "GET") return pushPage(env);
+      if (at === "push" && req.method === "POST") return await apiPush(req, env);
+      if (at === "tg" && req.method === "POST") return await webhook(req, env);
+      if (at === "setup" && req.method === "GET") return await setup(url, env);
       if (url.pathname === "/") return new Response("LontonHanoi bot is running.", { headers: { "content-type": "text/plain; charset=utf-8" } });
       return new Response("Not found", { status: 404 });
     } catch (e) {
       console.error(e && e.stack || e);
       // Always answer Telegram with 200, or it retries the same update forever.
-      if (url.pathname === "/tg") return new Response("ok");
+      if (at === "tg") return new Response("ok");
       return new Response("Error", { status: 500 });
     }
   },
@@ -152,7 +155,7 @@ try{
   var raw=location.hash.slice(1);history.replaceState(null,"",location.pathname);
   var bin=atob(raw.replace(/-/g,"+").replace(/_/g,"/")),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var txt=new TextDecoder().decode(bytes),o=JSON.parse(txt);if(o.l==="en"){lang="en";document.documentElement.lang="en";}
-  fetch("/api/push",{method:"POST",headers:{"content-type":"application/json"},body:txt}).then(function(r){return r.json();}).then(function(j){
+  fetch("push",{method:"POST",headers:{"content-type":"application/json"},body:txt}).then(function(r){return r.json();}).then(function(j){
     if(!j.code)return fail();
     h.textContent=T[lang].h;d.textContent=T[lang].d;
     function a(href,cls,label){var e=document.createElement("a");e.href=href;e.className="b "+cls;e.textContent=label;b.appendChild(e);}
@@ -179,7 +182,7 @@ const say = (env, chat, text, extra = {}) => tg(env, "sendMessage", { chat_id: c
 async function setup(url, env) {
   if (!env.WEBHOOK_SECRET || url.searchParams.get("key") !== env.WEBHOOK_SECRET) return new Response("Forbidden", { status: 403 });
   const hook = await tg(env, "setWebhook", {
-    url: `${url.origin}/tg`, secret_token: env.WEBHOOK_SECRET,
+    url: new URL("tg", url).href.split("?")[0], secret_token: env.WEBHOOK_SECRET,
     allowed_updates: ["message", "edited_message", "callback_query"], drop_pending_updates: true,
   });
   for (const [lang, t] of [["vi", TXT.vi], ["en", TXT.en]]) {
@@ -222,9 +225,12 @@ export class Room {
 
   async update(u) {
     // Telegram re-sends an update when an answer was slow; do each one once.
-    const last = (await this.store.get("last")) || 0;
-    if (u.update_id && u.update_id <= last && last - u.update_id < 1000) return;
-    if (u.update_id && !(u.edited_message && u.edited_message.location)) await this.store.put("last", u.update_id);
+    // Updates may arrive out of order, so remember which ones were seen, not just the newest.
+    if (u.update_id && !(u.edited_message && u.edited_message.location)) {
+      const seen = (await this.store.get("seen")) || [];
+      if (seen.includes(u.update_id)) return;
+      await this.store.put("seen", [...seen, u.update_id].slice(-50));
+    }
     if (u.callback_query) await onCallback(this.env, u.callback_query);
     else if (u.message) await onMessage(this.env, u.message, false);
     else if (u.edited_message) await onMessage(this.env, u.edited_message, true);

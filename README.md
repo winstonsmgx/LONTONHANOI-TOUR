@@ -85,4 +85,4 @@ Thêm admin: thêm Gmail vào cả `firestore.rules` và `admins`.
 
 ## Bot Telegram cho chế độ "Đang đi"
 
-Thư mục `telegram-bot/` là một bot Telegram chạy trên Cloudflare Workers. Nút **Gửi lên Telegram** trong tab Đang đi gửi tour hiện tại sang bot, rồi bot dẫn tour ngay trong Telegram (thẻ từng điểm, nút Xong/Bỏ qua/Chỉ đường, tin tiến độ ghim, khoảng cách từ vị trí bạn gửi). Cách cài: `telegram-bot/README.md`.
+Thư mục `telegram-bot/` là một bot Telegram, chạy trên Cloudflare Workers hoặc Vercel (`api/bot/`). Nút **Gửi lên Telegram** trong tab Đang đi gửi tour hiện tại sang bot, rồi bot dẫn tour ngay trong Telegram (thẻ từng điểm, nút Xong/Bỏ qua/Chỉ đường, tin tiến độ ghim, khoảng cách từ vị trí bạn gửi). Cách cài: `telegram-bot/README.md`.

@@ -22,7 +22,8 @@ window.LONTON_CONFIG = {
   */
   admins: ["ADMIN_GMAIL@gmail.com"],
   /* Bot Telegram cho chế độ "Đang đi" (xem telegram-bot/README.md).
-     Dán địa chỉ Worker vào đây, vd "https://lonton-telegram.ten-ban.workers.dev".
+     Dán địa chỉ bot vào đây, vd "https://lonton-telegram.ten-ban.workers.dev" (Cloudflare)
+     hoặc "https://ten-mien-cua-ban/api/bot" (Vercel).
      Để trống thì nút "Gửi lên Telegram" không hiện. */
   telegram: { worker: "" }
 };

@@ -14,10 +14,10 @@ const snap={v:1,l:"vi",t:"Food tour buổi sáng",st:"08:00",s:[
  {n:"Bánh Cuốn Thanh Vân",ne:"Thanh Vân steamed rice rolls",la:21.0361,lo:105.847,k:"Ăn sáng › Bánh cuốn",p:"~40k–60k/người",m:20,ic:"🥟",tm:"08:00",f:1},
  {n:"Chả rươi <Hòe Nhai>",la:21.0417,lo:105.8473,k:"Món lạ",p:"~80k",m:30,ic:"🦪",tm:"08:29",f:2,lm:700,lmin:9},
  {n:"Bún chả 74 Hàng Quạt",la:21.0335,lo:105.849,m:40,ic:"🍜",tm:"09:30",f:8,lm:2500,lmin:13,lr:true}]};
-let r=await req("/api/push",snap);let j=await r.json();assert(j.code&&j.chat==="https://t.me/LontonBot?start="+j.code,"push returns code");
-r=await req("/api/push",{s:[]});assert(r.status===400,"rejects empty tour");
+let r=await req("/push",snap);let j=await r.json();assert(j.code&&j.chat==="https://t.me/LontonBot?start="+j.code,"push returns code");
+r=await req("/push",{s:[]});assert(r.status===400,"rejects empty tour");
 r=await req("/tg",{},{});assert(r.status===403,"webhook needs secret");
-r=await req("/p");assert((await r.text()).includes("/api/push"),"push page served");
+r=await req("/p");assert((await r.text()).includes('fetch("push"'),"push page served");
 await hook({message:{chat:{id:1},text:"/start "+j.code}});
 assert(calls.some(c=>c[0]==="pinChatMessage"),"pins progress");
 assert(calls.some(c=>c[0]==="sendVenue"&&c[1].latitude===21.0361),"sends first venue");
@@ -49,10 +49,11 @@ await hook({message:{chat:{id:1},text:"/list"}});assert(calls[0][1].reply_markup
 await hook({message:{chat:{id:2},text:"/start nope"}});assert(calls.pop()[1].text.includes("hết hạn"),"expired code");
 await hook({message:{chat:{id:1},text:"/end"}});assert(!rooms.get("c:1").s.m.has("state"),"end clears state");
 // two people tap at the same moment, and Telegram re-sends an update
-r=await req("/api/push",snap);j=await r.json();await hook({update_id:10,message:{chat:{id:5},text:"/start "+j.code}});
+r=await req("/push",snap);j=await r.json();await hook({update_id:10,message:{chat:{id:5},text:"/start "+j.code}});
 const cb=(id,data)=>hook({update_id:id,callback_query:{id:"q"+id,data,message:{chat:{id:5},message_id:1}}});
 await Promise.all([cb(11,"d:0"),cb(12,"s:1"),cb(13,"d:0")]);
 assert(JSON.stringify(rooms.get("c:5").s.m.get("state").mark)==="[1,2,0]","simultaneous taps all kept");
+await cb(15,"t:2");await cb(14,"t:0");assert(JSON.stringify(rooms.get("c:5").s.m.get("state").mark)==="[0,2,1]","out-of-order taps both kept");
 calls.length=0;await cb(12,"s:1");assert(calls.length===0,"re-sent update ignored");
 r=await req("/setup?key=sec");assert((await r.text()).includes("Webhook set"),"setup");
 r=await req("/setup?key=x");assert(r.status===403,"setup protected");

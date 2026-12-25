@@ -68,6 +68,11 @@
       path: path,
       where: function () { return q; }, orderBy: function () { return q; }, limit: function () { return q; },
       get: function () {
+        if (isUserPath(path + "/x")) { /* tài liệu riêng của người dùng, lưu trong trình duyệt */
+          var out = [], pre = LOCAL_PREFIX + path + "/";
+          try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(pre) === 0 && k.slice(pre.length).indexOf("/") < 0) { var id = k.slice(pre.length); out.push(snapDoc(id, readLocal(path + "/" + id))); } } } catch (e) {}
+          return Promise.resolve(querySnap(out));
+        }
         if (!SHARED[path]) return Promise.resolve(querySnap([]));
         return load(path).then(function (all) { return querySnap(Object.keys(all).map(function (id) { return snapDoc(id, all[id]); })); });
       },

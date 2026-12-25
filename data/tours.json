@@ -26,10 +26,12 @@
     "id": "7929958813361618005",
     "mins": 25
    }
-  ]
+  ],
+  "name_en": "Afternoon food tour",
+  "desc_en": "Coffee and a light snack, then dinner around Hàng Gai – Hàng Điếu: egg coffee overlooking Hoàn Kiếm Lake, bánh mì, nộm (herb salad), chả cá (turmeric fish), and chè for dessert. Can finish at Nê Cocktail bar if guests are still up for it."
  },
  "t-buoi-sang": {
-  "desc": "Tour mẫu hiện tại: bánh cuốn, chả rươi, Hàng Than, bún chả, ô mai Hàng Đường, cà phê Đinh, phở cuốn và góc nhậu.",
+  "desc": "",
   "name": "Food tour buổi sáng",
   "order": 2,
   "slot": "Buổi sáng",
@@ -64,7 +66,8 @@
    {
     "id": "cx-goc-nhau"
    }
-  ]
+  ],
+  "name_en": "Morning food tour"
  },
  "t-dem": {
   "desc": "Đang soạn: bia hơi, đồ nướng, món nhậu và phố đi bộ cuối tuần.",
@@ -72,7 +75,9 @@
   "order": 4,
   "slot": "Buổi tối",
   "start": "18:30",
-  "stops": []
+  "stops": [],
+  "name_en": "Night food tour",
+  "desc_en": "In progress: bia hơi (fresh draught beer), grilled food, drinking snacks and the weekend walking street."
  },
  "t-mot-ngay": {
   "desc": "Đang soạn: kết hợp điểm tham quan (Văn Miếu, Hỏa Lò, Hồ Gươm…) với các bữa ăn trong ngày.",
@@ -80,81 +85,9 @@
   "order": 5,
   "slot": "Cả ngày",
   "start": "08:00",
-  "stops": []
- },
- "t-mxm7f6x4": {
-  "desc": "",
-  "name": "Tour mới",
-  "order": 50,
-  "slot": "Tùy chọn",
-  "start": "08:00",
-  "stops": []
- },
- "t-mxm7j2tj": {
-  "desc": "",
-  "name": "Tour của tôi",
-  "order": 50,
-  "slot": "Buổi sáng",
-  "start": "08:00",
-  "stops": [
-   {
-    "id": "4700130425588139083"
-   },
-   {
-    "id": "10921402531793009654"
-   },
-   {
-    "id": "7929958813361618005"
-   },
-   {
-    "id": "8555201330318889107"
-   },
-   {
-    "id": "cx-hang-than"
-   },
-   {
-    "id": "4163347753587867196"
-   }
-  ]
- },
- "t-mxm7pary": {
-  "desc": "Tour mẫu hiện tại: bánh cuốn, chả rươi, Hàng Than, bún chả, ô mai Hàng Đường, cà phê Đinh, phở cuốn và góc nhậu.",
-  "kind": "custom",
-  "name": "Food tour buổi sáng (bản sao)",
-  "order": 50,
-  "slot": "Buổi sáng",
-  "start": "08:00",
-  "stops": [
-   {
-    "id": "8555201330318889107"
-   },
-   {
-    "id": "13310158936273174023",
-    "price": 80000
-   },
-   {
-    "id": "cx-hang-than"
-   },
-   {
-    "id": "4700130425588139083"
-   },
-   {
-    "id": "cx-o-mai"
-   },
-   {
-    "id": "6370511525648623661",
-    "mins": 30,
-    "price": 35000
-   },
-   {
-    "id": "12636260866169654830",
-    "mins": 30,
-    "price": 40000
-   },
-   {
-    "id": "cx-goc-nhau"
-   }
-  ]
+  "stops": [],
+  "name_en": "A day in Hanoi",
+  "desc_en": "In progress: combines sights (Temple of Literature, Hỏa Lò Prison, Hoàn Kiếm Lake…) with the day's meals."
  },
  "t-sang-som": {
   "desc": "Đang soạn: chợ sớm, xôi, phở gánh, cà phê vỉa hè lúc phố cổ còn vắng.",
@@ -162,6 +95,8 @@
   "order": 1,
   "slot": "Sáng sớm",
   "start": "05:30",
-  "stops": []
+  "stops": [],
+  "name_en": "Early-morning food tour",
+  "desc_en": "In progress: early market, xôi (sticky rice), phở from a street vendor's pole, and pavement coffee while the Old Quarter is still quiet."
  }
 }

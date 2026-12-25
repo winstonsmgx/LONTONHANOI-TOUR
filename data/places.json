@@ -45,7 +45,9 @@
   ],
   "url": "https://maps.google.com/?cid=10022807252720346004",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Chicken wings",
+  "note_vi": "Cánh gà"
  },
  "10028836728822518106": {
   "addr": "154 39/21, long biên",
@@ -93,7 +95,9 @@
   ],
   "url": "https://maps.google.com/?cid=10104930409509078729",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Dog meat",
+  "note_vi": "Thịt chó"
  },
  "1015311332488980356": {
   "addr": "",
@@ -141,7 +145,9 @@
   ],
   "url": "https://maps.google.com/?cid=10249831939342994167",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Dog meat",
+  "note_vi": "Thịt chó"
  },
  "10310755588544876256": {
   "addr": "",
@@ -309,7 +315,9 @@
   ],
   "url": "https://maps.google.com/?cid=10547657791851091811",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Tasty",
+  "note_vi": "Ngon"
  },
  "10551597395485953147": {
   "addr": "",
@@ -621,7 +629,9 @@
   ],
   "url": "https://maps.google.com/?cid=11374103995755480834",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Offal, pig brain soup",
+  "note_vi": "Lòng, canh óc lợn"
  },
  "1157440288453430840": {
   "addr": "",
@@ -645,7 +655,9 @@
   ],
   "url": "https://maps.google.com/?cid=1157440288453430840",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Horse offal",
+  "note_vi": "Lòng ngựa"
  },
  "11585844780342556282": {
   "addr": "",
@@ -719,7 +731,8 @@
   ],
   "url": "https://maps.google.com/?cid=11856254927307320070",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Vân's herb salad (nộm)"
  },
  "11917730326567313112": {
   "addr": "",
@@ -863,7 +876,9 @@
   ],
   "url": "https://maps.google.com/?cid=12398487871055315341",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Dog meat",
+  "note_vi": "Thịt chó"
  },
  "12497002822989529436": {
   "addr": "22 P. Gầm Cầu, Phố cổ Hà Nội, Hoàn Kiếm",
@@ -935,7 +950,8 @@
   ],
   "url": "https://maps.google.com/?cid=12636260866169654830",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Chinh Thắng fresh rice-noodle rolls (phở cuốn)"
  },
  "12661478158134857194": {
   "addr": "",
@@ -1031,7 +1047,9 @@
   ],
   "url": "https://maps.google.com/?cid=12789887521167819382",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Dessert",
+  "note_vi": "Đồ ngọt"
  },
  "13003505199896653220": {
   "addr": "29 P. Ô Đồng Lầm, Phương Liên, Đống Đa",
@@ -1127,7 +1145,10 @@
   ],
   "url": "https://maps.google.com/?cid=13310158936273174023",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Sandworm patties",
+  "note_vi": "Chả rươi",
+  "name_en": "Sandworm patty shop under the tree on Hòe Nhai street"
  },
  "13372245313338161894": {
   "addr": "",
@@ -1295,7 +1316,9 @@
   ],
   "url": "https://maps.google.com/?cid=13778385348554292482",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Giả cầy (mock dog meat, made with pork)",
+  "note_vi": "Giả cầy"
  },
  "13875447216134835407": {
   "addr": "",
@@ -1775,7 +1798,9 @@
   ],
   "url": "https://maps.google.com/?cid=15401084461368566825",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Only order the nem nướng",
+  "note_vi": "Chỉ nên gọi nem nướng"
  },
  "15430459455880711490": {
   "addr": "Đ. Tô Ngọc Vân, Tây Hồ",
@@ -1847,7 +1872,9 @@
   ],
   "url": "https://maps.google.com/?cid=15686886987206558030",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Pork offal",
+  "note_vi": "Lòng lợn"
  },
  "15688043334192531231": {
   "addr": "48 Trần Nhật Duật, Đồng Xuân, Hoàn Kiếm",
@@ -2063,7 +2090,8 @@
   ],
   "url": "https://maps.google.com/?cid=15939971771022080240",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Tasty turmeric fish (chả cá lăng), 3B, branch 1"
  },
  "16046431279701776985": {
   "addr": "5 Ng. Trung Yên, Phố cổ Hà Nội, Hoàn Kiếm",
@@ -2255,7 +2283,9 @@
   ],
   "url": "https://maps.google.com/?cid=16637165600393334592",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Dog meat",
+  "note_vi": "Thịt chó"
  },
  "16819338360838540464": {
   "addr": "17 Xóm Hà Hồi, Cửa Nam",
@@ -2687,7 +2717,9 @@
   ],
   "url": "https://maps.google.com/?cid=18429413697763673016",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Really tasty",
+  "note_vi": "Rất ngon"
  },
  "18433007209675818672": {
   "addr": "20 P. Nguyễn Khuyến, Văn Miếu - Quốc Tử Giám",
@@ -2735,7 +2767,9 @@
   ],
   "url": "https://maps.google.com/?cid=1847647048269203034",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Eels",
+  "note_vi": "Lươn"
  },
  "1856465050910301862": {
   "addr": "",
@@ -2759,7 +2793,9 @@
   ],
   "url": "https://maps.google.com/?cid=1856465050910301862",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Red jellyfish",
+  "note_vi": "Sứa đỏ"
  },
  "1919731521166216142": {
   "addr": "11 P. Hàng Gai, Hàng Trống, Hoàn Kiếm",
@@ -2784,7 +2820,8 @@
   ],
   "url": "https://maps.google.com/?cid=1919731521166216142",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Old Quarter Café"
  },
  "1924143890235691779": {
   "addr": "",
@@ -2808,7 +2845,9 @@
   ],
   "url": "https://maps.google.com/?cid=1924143890235691779",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Red jellyfish",
+  "note_vi": "Sứa đỏ"
  },
  "2185587230995239305": {
   "addr": "18 Ngõ 2, Hà Cầu, Hà Đông",
@@ -3672,7 +3711,9 @@
   ],
   "url": "https://maps.google.com/?cid=4613504774006617994",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Takeaway only",
+  "note_vi": "Chỉ bán mang về"
  },
  "463853957871338398": {
   "addr": "",
@@ -3720,7 +3761,8 @@
   ],
   "url": "https://maps.google.com/?cid=4700130425588139083",
   "veg": false,
-  "when": "mid"
+  "when": "mid",
+  "name_en": "Grilled pork with noodles (bún chả), 74 Hàng Quạt"
  },
  "4737967438566151459": {
   "addr": "",
@@ -3745,7 +3787,9 @@
   ],
   "url": "https://maps.google.com/?cid=4737967438566151459",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Grilled bird",
+  "note_vi": "Chim nướng"
  },
  "475268369244081572": {
   "addr": "Ng. 148 Mai Anh Tuấn, Ô Chợ Dừa",
@@ -3937,7 +3981,9 @@
   ],
   "url": "https://maps.google.com/?cid=5128105483174041379",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Chinese herbal chicken stew / pig brain stew",
+  "note_vi": "Gà tần thuốc bắc / óc lợn tần"
  },
  "5157441610544587670": {
   "addr": "62 P. Hàng Gai, Phố cổ Hà Nội, Hoàn Kiếm",
@@ -3961,7 +4007,8 @@
   ],
   "url": "https://maps.google.com/?cid=5157441610544587670",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Phượng 1979 bánh mì, eaten by hand"
  },
  "5172754411353020956": {
   "addr": "Đ. Nguyễn Văn Huyên, Nghĩa Đô",
@@ -4276,7 +4323,8 @@
   ],
   "url": "https://maps.google.com/?cid=6370511525648623661",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Đinh Café"
  },
  "6471461148177916063": {
   "addr": "",
@@ -4324,7 +4372,9 @@
   ],
   "url": "https://maps.google.com/?cid=6499267872318861991",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Bánh mì",
+  "note_vi": "Bánh mì"
  },
  "6509686175349012961": {
   "addr": "11 Ng. 5 P. Từ Hoa, Quảng An, Tây Hồ",
@@ -4396,7 +4446,9 @@
   ],
   "url": "https://maps.google.com/?cid=6592823454320597262",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Cat hot pot",
+  "note_vi": "Lẩu mèo"
  },
  "6643474838549502884": {
   "addr": "",
@@ -4444,7 +4496,9 @@
   ],
   "url": "https://maps.google.com/?cid=664866500653492116",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Dog meat",
+  "note_vi": "Thịt chó"
  },
  "6717553422966237717": {
   "addr": "152 P. Yên Hoa, Yên Phụ, Tây Hồ",
@@ -4901,7 +4955,9 @@
   ],
   "url": "https://maps.google.com/?cid=7794542254989472189",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Pork offal porridge",
+  "note_vi": "Cháo lòng lợn"
  },
  "7877563509947262367": {
   "addr": "",
@@ -4925,7 +4981,9 @@
   ],
   "url": "https://maps.google.com/?cid=7877563509947262367",
   "veg": false,
-  "when": "pm"
+  "when": "pm",
+  "note_en": "Dog meat",
+  "note_vi": "Thịt chó"
  },
  "7920011169825573431": {
   "addr": "",
@@ -4973,7 +5031,10 @@
   ],
   "url": "https://maps.google.com/?cid=7929958813361618005",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "note_en": "Dessert",
+  "note_vi": "Đồ ngọt",
+  "name_en": "Lộc Tài sweet soup (chè) house"
  },
  "7953636415374538011": {
   "addr": "314 P. Tây Sơn, Đống Đa",
@@ -5165,7 +5226,9 @@
   ],
   "url": "https://maps.google.com/?cid=8295864219136830078",
   "veg": false,
-  "when": "am"
+  "when": "am",
+  "note_en": "Order the phở sốt vang (beef stew phở)",
+  "note_vi": "Nên gọi phở sốt vang"
  },
  "8378281421568654218": {
   "addr": "23 P. Lê Ngọc Hân, Hai Bà Trưng",
@@ -5311,7 +5374,10 @@
   ],
   "url": "https://maps.google.com/?cid=8555201330318889107",
   "veg": false,
-  "when": "am"
+  "when": "am",
+  "note_en": "A local favourite in Hanoi",
+  "note_vi": "Người Hà Nội rất chuộng",
+  "name_en": "Thanh Vân family-recipe steamed rice rolls"
  },
  "8668040777355829047": {
   "addr": "39 Ngô Thì Nhậm, Hai Bà Trưng",
@@ -5839,7 +5905,8 @@
   ],
   "url": "",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Drinking corner (spot not chosen yet)"
  },
  "cx-hang-than": {
   "addr": "",
@@ -5863,7 +5930,8 @@
   ],
   "url": "",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Hàng Than street: green-rice cake, wedding cake (xu xê), crème caramel"
  },
  "cx-o-mai": {
   "addr": "",
@@ -5887,7 +5955,8 @@
   ],
   "url": "",
   "veg": false,
-  "when": "all"
+  "when": "all",
+  "name_en": "Preserved fruit (ô mai) on Hàng Đường street"
  },
  "no-cid-1": {
   "addr": "Gần Tiệm nails eyelash shampoo Trangg Tiny, 240a Đ. Âu Cơ, Quảng An, Tây Hồ",
@@ -5911,6 +5980,8 @@
   ],
   "url": "https://www.google.com/maps/search/?api=1&query=Ghim%20%C4%91%C3%A3%20th%E1%BA%A3%2C%20G%E1%BA%A7n%20Ti%E1%BB%87m%20nails%20eyelash%20shampoo%20Trangg%20Tiny%2C%20240a%20%C4%90.%20%C3%82u%20C%C6%A1%2C%20Qu%E1%BA%A3ng%20An%2C%20T%C3%A2y%20H%E1%BB%93%2C%20H%C3%A0%20N%E1%BB%99i",
   "veg": false,
-  "when": "am"
+  "when": "am",
+  "note_en": "Crab noodle soup (bún riêu cua)",
+  "note_vi": "Bún riêu cua"
  }
 }

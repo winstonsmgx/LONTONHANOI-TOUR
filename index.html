@@ -799,6 +799,19 @@ button,input,select{font:inherit;color:inherit}
 .stbtns .abtn{flex:0 0 auto}
 .stbtns .a-opt{flex:0 0 auto;grid-column:auto}
 .a-cancel{--c:var(--muted)}
+.edloc{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--ink);font-size:14px}
+.edloc .abtn{flex:0 0 auto}
+.nameen{display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.3;margin-top:1px}
+.ckhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ckhead h2{margin:0}
+.tgbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#229ED9;color:#fff;font-weight:600;font-size:13px;text-decoration:none;line-height:1}
+.tgbtn:hover{background:#1B8BC0}
+.swapnote{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.tourdone{margin-top:12px;border:1px solid #FFD4B8;background:#FFF4EC;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tdh{display:flex;gap:12px;align-items:center}.tdh>span{font-size:30px}.tdh b{display:block;font-size:17px}.tdh div span{font-size:13.5px;color:var(--muted)}
+.tdq{margin:0;font-size:14px}.tdopts{display:flex;flex-wrap:wrap;gap:6px}.tdbtns{display:flex;justify-content:flex-end}.tdbtns .abtn{flex:0 0 auto;padding:8px 16px}
+.infohead .info p{left:0;right:0;width:auto;max-width:none}
+.okc{color:var(--brand-ink)}
 /* nhận diện LontonHanoi */
 .brandbar{display:flex;align-items:center;gap:10px;margin:2px 2px 14px}
 .brandbar img{width:56px;height:auto;flex:0 0 auto;transform:rotate(-4deg)}
@@ -810,11 +823,11 @@ button,input,select{font:inherit;color:inherit}
 .box h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 1.5px var(--ink);margin-right:8px;vertical-align:2px}
 .chip[aria-pressed="true"]{color:#fff;border-color:var(--ink);font-weight:700}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
-.ckbox.pop{animation:ckpop .45s cubic-bezier(.34,1.8,.64,1)}
+.ckbox.ckpop{animation:ckpop .45s cubic-bezier(.34,1.8,.64,1)}
 
 @keyframes ckpop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes rowpop{0%{transform:scale(.97)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.ckbox.pop,.ckrow.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.ckbox.ckpop{animation:none}}
 .a-ok{background:var(--brand);border-color:var(--ink);color:#fff}
 .a-opt{background:var(--brand)!important;border-color:var(--ink)!important;color:#fff!important;box-shadow:2px 2px 0 var(--ink)}
 .a-opt:hover:not(:disabled){background:#FF6A1A!important}
@@ -1055,6 +1068,25 @@ a.btn{text-decoration:none;display:inline-block}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .card{margin-top:10px}
+.nbx{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px;display:grid;gap:8px}
+.nbx-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.nbx-k{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.nbx-v b{font-size:15px}
+.nbx-lo{color:#2E7D32}.nbx-mid{color:var(--brand-ink)}.nbx-hi{color:#C62828}
+.nbx-steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.nbx-steps i{height:6px;border-radius:3px;background:var(--off)}
+.nbx-steps i.on{background:var(--brand)}
+.nbx-meter{height:6px;border-radius:3px;background:linear-gradient(90deg,#7CB342,#F5A300 55%,#E53935);overflow:hidden}
+.nbx-meter i{display:block;margin-left:auto;height:100%;background:var(--off);transition:width .3s}
+.nbx-tip{margin:0;font-size:12.5px;color:var(--muted)}
+.nbx-next{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;margin-top:4px;padding:10px 12px;border:0;border-radius:12px;background:var(--off);cursor:pointer;font:inherit;color:inherit}
+.nbx-next:hover{background:var(--line)}
+.nbx-ic{font-size:22px;line-height:1}
+.nbx-nt{display:flex;flex-direction:column;min-width:0}
+.nbx-nt small,.nbx-go small{font-size:11.5px;color:var(--muted)}
+.nbx-nt b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbx-go{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.nbx-go b{font-size:14px;color:var(--brand-ink)}
 .banner{background:var(--green-soft);border-left:4px solid var(--green);border-radius:8px;padding:9px 12px;font-size:13.5px;margin-top:10px}
 details.add summary{cursor:pointer;font-weight:700}
 /* data tab */
@@ -1247,6 +1279,7 @@ body{background-image:none;background-color:var(--bg);color:var(--ink)}
 .npbox,.cfmbox{border-radius:24px}
 .tour .slot{color:var(--brand-ink)}
 .toast{border-radius:999px}
+@media (min-width:981px){.toast{left:calc(50% + 132px)}}
 /* khoảng cách đều giữa mọi khung trong cột chính, kể cả khi khác nhóm */
 main{display:flex;flex-direction:column;gap:16px}
 main > div:not([hidden]){display:flex;flex-direction:column;gap:16px}
@@ -1275,7 +1308,11 @@ main .box + .box{margin-top:0}
   .top{position:fixed;left:0;top:0;bottom:0;right:auto;transform:none;width:264px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;text-align:left;margin:0;gap:6px;padding:18px 14px;background:var(--side);border-right:1px solid var(--line);box-shadow:none;z-index:30;overflow-y:auto}
   .sbhead{display:flex;align-items:center;gap:8px;padding:2px 6px 10px}
   .sbhead img{width:40px;height:auto}
-  .sbhead .bname{font-size:22px}
+  .sbhead .bname{font-size:20px;white-space:nowrap}
+  .sbhead{gap:6px;padding-right:0;min-width:0}
+  .sbhead img{width:34px}
+  .sbhead .langsw{margin-left:auto}
+  .sbhead .langsw button{padding:3px 7px;font-size:11.5px}
   .sbcreate{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;padding:12px;cursor:pointer;margin-bottom:8px}
   .sbcreate:hover{background:#000}
   .sblabel{display:flex;align-items:center;gap:10px;margin:14px 8px 4px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -1354,6 +1391,7 @@ main .box + .box{margin-top:0}
             <button class="abtn a-opt" id="opt"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="15.5" r="2"/><circle cx="15.5" cy="4.5" r="2"/><path d="M6.5 15.5h5a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6h5"/></svg><span>Sắp lại cho đi ngắn nhất</span></button>
             <button class="abtn a-lib" data-tab="lib"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.2 4.2 5.7 3.9 3 4.3v11c2.7-.4 5.2-.1 7 1.2 1.8-1.3 4.3-1.6 7-1.2v-11c-2.7-.4-5.2-.1-7 1.2zM10 5.5v11"/></svg><span>Thư viện tour</span></button>
             <button class="abtn a-save" id="saveastour"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10v14l-5-3.5L5 17z"/></svg><span>Lưu thành tour</span></button>
+            <button class="abtn a-save" id="exportweb" type="button"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6 7l4-4 4 4M4 13v3h12v-3"/></svg><span>Xuất cho website</span></button>
             <button class="abtn a-undo" id="undo" disabled><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 4 8l3.5 3.5"/><path d="M4 8h7.5a4.5 4.5 0 0 1 0 9H8"/></svg><span>Hoàn tác</span></button>
             <button class="abtn a-clear" id="clear"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5.5 5.5l.8 11h7.4l.8-11M8.5 9v4.5M11.5 9v4.5"/></svg><span>Xóa hết</span></button>
           </div>
@@ -1363,22 +1401,22 @@ main .box + .box{margin-top:0}
         <section class="box">
           <h2 class="colh"><span>Thêm địa điểm</span><button class="addtog" id="addtoggle" aria-expanded="false" aria-controls="addbody" aria-label="Mở phần thêm địa điểm"><i></i><i></i></button></h2>
           <div id="addbody" hidden>
+          <button class="abtn a-new" type="button" data-npopen="plan" style="margin:0 0 12px;width:100%"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18s-5.5-5.2-5.5-9.5a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z"/><path d="M10 6v5M7.5 8.5h5"/></svg><span>Không thấy quán? Tạo địa điểm mới</span></button>
           <div class="search"><input class="inp" id="q" placeholder="Tìm tên quán, món, địa danh…"></div>
           <div class="seg" id="pcat" role="tablist" aria-label="Nhóm lớn"></div>
           <div class="subseg" id="pkind"></div>
           <ul class="results" id="presults"></ul>
-          <button class="abtn a-new" type="button" data-npopen="plan" style="margin-top:14px;width:100%"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18s-5.5-5.2-5.5-9.5a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z"/><path d="M10 6v5M7.5 8.5h5"/></svg><span>Không thấy quán? Tạo địa điểm mới</span></button>
           </div>
         </section>
       </div>
 
       <div id="mode-check" hidden>
         <section class="box">
-          <h2>Check list hành trình</h2>
+          <div class="ckhead"><h2>Check list hành trình</h2><a id="tgpush" class="tgbtn" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14.3l-.4 4.1-1.4-4.6 10.3-6.5-8.5 7Z"/></svg><span>Gửi lên Telegram</span></a></div>
           <div id="ckprog"></div>
           <ol class="plan" id="cklist" style="margin-top:8px"></ol>
+          <div id="ckdone"></div>
           <div class="btns"><button class="btn ghost" id="ckreset">Bỏ chọn hết</button></div>
-          <p class="hint">Chạm vào vòng tròn khi bạn đã đến/ăn xong điểm đó. Điểm tiếp theo được tô xanh kèm nút chỉ đường.</p>
         </section>
       </div>
 
@@ -1392,7 +1430,7 @@ main .box + .box{margin-top:0}
           <p class="hint" id="herelabel"></p>
         </section>
         <section class="box">
-          <h2>Tôi muốn</h2>
+          <h2 id="wanth">Tôi muốn</h2>
           <div class="chips" id="want"></div>
           <div id="nextbox"></div>
           <ul class="results" id="gresults"></ul>
@@ -1403,6 +1441,7 @@ main .box + .box{margin-top:0}
         <section class="box">
           <h2>Thư viện tour</h2>
           <div class="libseg" id="libseg" role="tablist" aria-label="Loại thư viện"></div>
+          <p class="imfile" id="libnote" style="margin:-6px 0 12px"></p>
           <div class="tours" id="tours"></div>
           <div class="btns" id="libbtns"></div>
         </section>
@@ -1451,7 +1490,9 @@ main .box + .box{margin-top:0}
 <div class="sumbar" id="sumbar" hidden><dl class="stats sbfull" id="sbfull"></dl><button class="sbbtn" id="sumtoggle" aria-expanded="false" aria-label="Tổng quan lịch trình"><span class="sbline" id="sbline"></span><i class="chev" aria-hidden="true"></i></button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/firebase-config.js"></script>
 <script src="js/claude-shim.js"></script>
+<script src="js/lonton-backend.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1484,7 +1525,7 @@ function saveRemote(){
   if(!DB||!UID) return;
   clearTimeout(remoteTimer);
   remoteTimer=setTimeout(async()=>{
-    const body={plan:S.plan,diet:S.diet,people:S.people,start:S.start,tourPrice:S.tourPrice,done:S.done||{}};
+    const body={plan:S.plan,diet:S.diet,people:S.people,start:S.start,tourPrice:S.tourPrice,done:S.done||{},tourId:S.tourId||null};
     const js=JSON.stringify(body); if(js===lastRemote) return;
     try{ await DB.doc("data/users/"+UID+"/state").set(body); lastRemote=js; }catch(e){}
   },1500);
@@ -1492,6 +1533,9 @@ function saveRemote(){
 const save=()=>{ saveLocal(); saveRemote(); };
 
 /* ---------- helpers ---------- */
+const LG=()=>{try{return (window.LontonI18n&&window.LontonI18n.lang)||"vi";}catch(e){return "vi";}};
+const TX=(o,f)=>o?(o[f+"_"+LG()]||o[f]||""):"";
+const ENG=p=>(LG()==="en"&&p&&p.name_en)?`<small class="nameen" data-noi18n>${esc(p.name_en)}</small>`:"";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtK=n=>n>=1000?Math.round(n/1000)+"k":(n===0?"0đ":n+"đ");
 const strip=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase();
@@ -1630,7 +1674,8 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("sho
 const queues={};
 function write(path,fn){ // one write at a time per document
   const q=(queues[path]||Promise.resolve()).then(fn).catch(e=>{
-    if(e&&e.code==="invalid_argument"){canWrite=false;toast("Bạn chỉ có quyền xem dữ liệu này.");render();}
+    if(e&&e.code==="invalid_argument"&&String(path).startsWith("data/users/"))toast("Chưa lưu được vào tài khoản của bạn. Hãy đăng nhập lại.");
+    else if(e&&e.code==="invalid_argument"){canWrite=false;toast("Bạn chỉ có quyền xem dữ liệu này.");render();}
     else if(e&&e.code==="quota_exceeded") toast("Cơ sở dữ liệu đã đầy, hãy xóa bớt địa điểm.");
     else toast("Chưa lưu được thay đổi, thử lại sau.");
   });
@@ -1641,6 +1686,17 @@ const updateCat=(id,patch)=>write("categories/"+id,()=>DB.collection("categories
 
 /* ---------- plan ---------- */
 const planItems=()=>S.plan.filter(it=>P[it.id]);
+let TGW=(()=>{try{const w=window.LONTON_CONFIG&&LONTON_CONFIG.telegram&&LONTON_CONFIG.telegram.worker;return /^https:\/\//.test(w||"")?w.replace(/\/+$/,""):"";}catch(e){return "";}})();
+function tgHref(R){
+  if(!TGW||!R.rows.length)return "";
+  const en=LG()==="en",T=x=>en&&window.LontonI18n?window.LontonI18n.tr(String(x)):String(x),done=S.done||{},tt=S.tourId&&TOURS[S.tourId];
+  const snap={v:1,l:en?"en":"vi",t:tt?TX(tt,"name"):(en?"My Hanoi food tour":"Tour Hà Nội của tôi"),st:hm(toMin(S.start)),
+    s:R.rows.map(r=>{const p=r.p,o={n:p.name,la:+p.lat.toFixed(6),lo:+p.lng.toFixed(6),k:T(cat(p).name+" › "+kindName(p)),p:T(fmtK(r.price)+"/người"),m:r.dwell,ic:icon(p),tm:hm(r.arrive),f:p.full||0};
+      if(p.name_en)o.ne=p.name_en;if(p.addr)o.a=p.addr;const no=TX(p,"note");if(no)o.no=no;if(done[p.id])o.dn=1;
+      if(r.lg){o.lm=Math.round(r.lg.m);o.lmin=r.lg.mins;if(r.lg.ride)o.lr=1;}return o;})};
+  const b=new TextEncoder().encode(JSON.stringify(snap));let bin="";b.forEach(x=>bin+=String.fromCharCode(x));
+  return TGW+"/p#"+btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
 function planRows(){return computeRows(planItems(),S.start);}
 function computeRows(items,start){
   let t=toMin(start),walk=0,ride=0,rideCost=0,food=0,full=0;
@@ -1675,6 +1731,31 @@ function renderProfile(){
 }
 
 /* ---------- render: plan ---------- */
+/* ---------- xuất tour cho landing page (Lonton.Hanoi) ---------- */
+function exportTourData(){
+  const R=planRows();if(!R.rows.length)return null;
+  const route=[];
+  R.rows.forEach((r,i)=>{if(!i)return;const a=R.rows[i-1].p,b=r.p;let c=null;try{const x=ROAD&&ROAD.route?ROAD.route(a,b):null;c=x&&x.coords;}catch(e){}
+    (c&&c.length?c:[[a.lat,a.lng],[b.lat,b.lng]]).forEach(q=>route.push([+(+q[0]).toFixed(6),+(+q[1]).toFixed(6)]));});
+  const stops=R.rows.map((r,i)=>{const p=r.p,nx=R.rows[i+1];return{n:i+1,name:p.name||"",name_en:p.name_en||"",kind:kindName(p),category:cat(p).name||"",addr:p.addr||"",lat:+p.lat,lng:+p.lng,arrive:hm(r.arrive),mins:r.dwell,price:r.price,priceText:priceTxt(p),note:TX(p,"note")||"",url:safeUrl(p.url)||"",next:nx&&nx.lg?{m:Math.round(nx.lg.m),mins:nx.lg.mins,ride:!!nx.lg.ride}:null};});
+  return{format:"lonton-tour",v:1,exportedAt:new Date().toISOString(),title:"LontonHanoi tour",start:hm(toMin(S.start)),end:hm(R.end),walkM:Math.round(R.walk),rideM:Math.round(R.ride),foodPerPerson:R.food,stops,route};
+}
+function openExportWeb(){
+  const d=exportTourData();if(!d){toast("Chưa có điểm nào trong lịch trình để xuất.");return;}
+  const txt=JSON.stringify(d);
+  let ov=document.getElementById("xwov");if(ov)ov.remove();
+  ov=document.createElement("div");ov.id="xwov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Xuất tour cho website");
+  ov.style.cssText="position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px";
+  ov.innerHTML='<div style="background:#fff;color:#000;border-radius:18px;max-width:560px;width:100%;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.3)"><strong style="font-size:18px">Xuất tour cho website</strong><p style="margin:0;font-size:14px;line-height:1.5">'+d.stops.length+' điểm · '+d.start+'–'+d.end+' · '+(d.walkM/1000).toFixed(1)+' km đi bộ. Bấm Sao chép, rồi dán vào Admin của landing page (Content › Nhập tour từ LontonHanoi).</p><textarea id="xwtxt" readonly rows="6" style="width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,monospace;border:1px solid #ccc;border-radius:10px;padding:8px"></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost" id="xwclose">Đóng</button><button type="button" class="btn primary" id="xwcopy">Sao chép</button></div></div>';
+  document.body.appendChild(ov);const ta=document.getElementById("xwtxt");ta.value=txt;
+  const close=()=>ov.remove();
+  ov.addEventListener("click",e=>{if(e.target===ov)close();});
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+  document.getElementById("xwclose").onclick=close;
+  document.getElementById("xwcopy").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){try{ta.focus();ta.select();ok=document.execCommand("copy");}catch(e2){}}toast(ok?"Đã sao chép. Dán vào Admin của landing page.":"Không sao chép tự động được: hãy chọn toàn bộ chữ trong ô rồi sao chép.");};
+  document.getElementById("xwcopy").focus();
+}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#exportweb"))openExportWeb();});
 function renderPlan(){
   const R=planRows();
   $("plan").innerHTML=!R.rows.length?`<li class="empty">Chưa có điểm nào. Thêm từ danh sách bên dưới, chạm vào chấm trên bản đồ, hoặc mở một tour trong Thư viện.</li>`:
@@ -1685,7 +1766,7 @@ function renderPlan(){
     if(!visible(p))warn.push("Không hợp chế độ ăn hoặc danh mục đang ẩn");
     if(S.diet==="nopork"&&p.pork===1)warn.push("Dặn quán món không thịt lợn");
     return `${legTxt?`<li class="legrow">${legTxt}</li>`:""}<li class="item card" data-pi="${i}"><button class="grip" type="button" data-grip="${i}" aria-label="Kéo để đổi thứ tự: ${esc(p.name)} (hoặc dùng phím mũi tên lên, xuống)" title="Giữ và kéo để đổi thứ tự"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button><span class="pin" style="background:${color(p)}">${i+1}</span>
-      <div class="ibody"><div class="iname"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}</div><div class="imeta">${hm(r.arrive)} · ${esc(cat(p).name)} › ${esc(kindName(p))} · ${esc(priceTxt(p))}</div>${warn.map(x=>`<div class="iwarn">${esc(x)}</div>`).join("")}${memoLine(p)}</div>
+      <div class="ibody"><div class="iname"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}${ENG(p)}</div><div class="imeta">${hm(r.arrive)} · ${esc(cat(p).name)} › ${esc(kindName(p))} · ${esc(priceTxt(p))}</div>${warn.map(x=>`<div class="iwarn">${esc(x)}</div>`).join("")}${memoLine(p)}</div>
       <div class="ictl">${memoBtn(p)}<button class="icon" data-swap="${i}" aria-label="Đổi món cùng loại" title="Đổi sang món cùng danh mục" aria-expanded="${S.swapIdx===i}">⇄<span class="lb"> Đổi</span></button><button class="icon" data-del="${i}" aria-label="Bỏ">✕<span class="lb"> Bỏ</span></button></div>
       <div class="iedit"><label>Giá/người <input type="number" step="5000" data-eprice="${i}" value="${r.price}"></label><label>Dừng <input type="number" step="5" data-emins="${i}" value="${r.dwell}"> phút</label></div>${memoEditor(p)}${S.swapIdx===i?swapPanel(i,R.rows):""}</li>`;}).join("");
   const people=Math.max(1,+S.people||1),group=R.food*people;
@@ -1713,15 +1794,20 @@ function swapPanel(i,rows){
   const p=rows[i].p,inPlan=new Set(rows.map(r=>r.p.id)),ref=i>0?rows[i-1].p:p;
   const lvl=S.swapLvl==="cat"||S.swapLvl==="fam"?S.swapLvl:"kind";
   const same=x=>lvl==="cat"?x.cat===p.cat:lvl==="fam"?famOf(x.kind)===famOf(p.kind):x.kind===p.kind&&(p.kind!=="custom"||x.cat===p.cat);
-  const alts=Object.values(P).filter(x=>same(x)&&x.id!==p.id&&!inPlan.has(x.id)&&visible(x)).sort((a,b)=>hav(ref,a)-hav(ref,b)).slice(0,8);
-  return `<div class="swap"><div class="chips" style="margin-bottom:6px"><button class="chip" data-swaplvl="kind" aria-pressed="${lvl==="kind"}">Cùng loại: ${esc(kindName(p))}</button>${FAM[p.kind]?`<button class="chip" data-swaplvl="fam" aria-pressed="${lvl==="fam"}">Cùng nhóm: ${esc(FAMN[famOf(p.kind)])}</button>`:""}<button class="chip" data-swaplvl="cat" aria-pressed="${lvl==="cat"}">Cùng bữa: ${esc(cat(p).name)}</button></div><h3>Đổi “${esc(p.name)}” (gần nhất xếp trên cùng)</h3>`+(alts.length?`<ol>${alts.map(a=>`<li><span><strong>${esc(a.name)}</strong><small>${esc(priceTxt(a))} · cách ${distTxt(hav(ref,a)*WALKF)}</small></span><button class="btn" data-swapto="${esc(a.id)}" data-swapi="${i}">Đổi</button></li>`).join("")}</ol>`:`<p class="empty">Không còn món nào cùng danh mục.</p>`)+`</div>`;
+  const pool=Object.values(P).filter(x=>same(x)&&x.id!==p.id&&!inPlan.has(x.id)&&!x.hidden&&!cat(x).hidden);
+  const dietOff=pool.filter(x=>!visible(x)).length,showAll=!!S.swapAll;
+  const alts=pool.filter(x=>showAll||visible(x)).sort((a,b)=>hav(ref,a)-hav(ref,b)).slice(0,8);
+  const dietName=(DIETS.find(d=>d.id===S.diet)||{}).l||"";
+  return `<div class="swap"><div class="chips" style="margin-bottom:6px"><button class="chip" data-swaplvl="kind" aria-pressed="${lvl==="kind"}">Cùng loại: ${esc(kindName(p))}</button>${FAM[p.kind]?`<button class="chip" data-swaplvl="fam" aria-pressed="${lvl==="fam"}">Cùng nhóm: ${esc(FAMN[famOf(p.kind)])}</button>`:""}<button class="chip" data-swaplvl="cat" aria-pressed="${lvl==="cat"}">Cùng bữa: ${esc(cat(p).name)}</button></div><h3>Đổi “${esc(p.name)}” (gần nhất xếp trên cùng)</h3>`+(alts.length?`<ol>${alts.map(a=>`<li><span><strong>${esc(a.name)}</strong><small>${esc(priceTxt(a))} · cách ${distTxt(hav(ref,a)*WALKF)}${visible(a)?"":` · <span class="iwarn">không hợp chế độ ăn</span>`}</small></span><button class="btn" data-swapto="${esc(a.id)}" data-swapi="${i}">Đổi</button></li>`).join("")}</ol>`:`<p class="empty">${dietOff?"Không còn quán nào hợp chế độ ăn.":"Không còn món nào cùng danh mục."}</p>`)
+    +(dietOff&&!showAll?`<p class="swapnote">Có ${dietOff} quán cùng loại đang bị ẩn vì chế độ ăn “${esc(dietName)}” (món có thịt hoặc thịt lợn). <button type="button" class="linkbtn" data-swapall="1">Vẫn hiện</button></p>`:"")
+    +(showAll&&dietOff?`<p class="swapnote">Đang hiện cả quán không hợp chế độ ăn. <button type="button" class="linkbtn" data-swapall="0">Ẩn lại</button></p>`:"")+`</div>`;
 }
 function popHTML(px,py,W,H){
   if(!S.sel||!P[S.sel])return"";
   const p=P[S.sel],inPlan=S.plan.some(x=>x.id===p.id);
   const url=safeUrl(p.url)||`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
   const l=Math.min(78,Math.max(22,px/W*100)),t=Math.min(100,Math.max(0,py/H*100)),addr=p.addr||`Chưa có địa chỉ · tọa độ ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`;
-  return `<div class="pop ${t<40?"below":""}" style="left:${l.toFixed(1)}%;top:${t.toFixed(1)}%" role="dialog" aria-label="${esc(p.name)}"><div class="ph"><div><div class="pn"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}</div><div class="pm">${esc(cat(p).name)} · ${esc(priceTxt(p))}</div></div><button class="x" data-sel="${esc(p.id)}" aria-label="Đóng">✕</button></div><p class="pa">${esc(addr)}</p>${memoLine(p)}${addedLine(p)}<div class="pb"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Đi đến Google Maps</a><button class="sw" role="switch" aria-checked="${inPlan}" ${inPlan?`data-rm="${esc(p.id)}"`:`data-add="${esc(p.id)}"`}><i></i><span>${inPlan?"Trong lịch trình":"Thêm vào lịch trình"}</span></button></div></div>`;
+  return `<div class="pop ${t<40?"below":""}" style="left:${l.toFixed(1)}%;top:${t.toFixed(1)}%" role="dialog" aria-label="${esc(p.name)}"><div class="ph"><div><div class="pn"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}</div><div class="pm">${esc(cat(p).name)} · ${esc(priceTxt(p))}</div></div><button class="x" data-sel="${esc(p.id)}" aria-label="Đóng">✕</button></div><p class="pa">${esc(addr)}</p>${memoLine(p)}${addedLine(p)}${canWrite!==false?`<p class="padded"><button type="button" class="linkbtn" data-pedit="${esc(p.id)}">✎ Sửa thông tin quán</button></p>`:""}<div class="pb"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Đi đến Google Maps</a><button class="sw" role="switch" aria-checked="${inPlan}" ${inPlan?`data-rm="${esc(p.id)}"`:`data-add="${esc(p.id)}"`}><i></i><span>${inPlan?"Trong lịch trình":"Thêm vào lịch trình"}</span></button></div></div>`;
 }
 function anchor(){const it=planItems();return it.length?P[it[it.length-1].id]:{lat:21.0345,lng:105.8495};}
 function catSelect(p,attr){
@@ -1732,16 +1818,16 @@ function resultHTML(p,ref,opts={}){
   const w=WIN[p.when]||WIN.all,tags=[];
   if(w[2])tags.push(`<span class="tag ${opts.now!==undefined&&!openAt(p,opts.now)?"warn":""}">${w[2]}</span>`);
   if(S.diet==="nopork"&&p.pork===1)tags.push(`<span class="tag warn">hỏi món không thịt lợn</span>`);
-  if(p.note)tags.push(`<span class="tag ok">${esc(p.note)}</span>`);
+  if(p.note)tags.push(`<span class="tag ok" data-noi18n>${esc(TX(p,"note"))}</span>`);
   let extra="";
   if(opts.insertAfter!==undefined&&planItems().length)extra=` · chèn vào: +${insertDelta(p,opts.insertAfter)} phút`;
   const url=safeUrl(p.url)||`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
   return `<li class="res ${S.sel===p.id?"sel":""}"><span class="dot em" aria-hidden="true">${icon(p)}</span>
-    <button class="rname" data-sel="${esc(p.id)}">${esc(p.name)}</button>
+    <button class="rname" data-sel="${esc(p.id)}">${esc(p.name)}${ENG(p)}</button>
     ${d!==null?`<span class="rdist">${distTxt(d)}<small>${lg.ride?"đi xe ~"+lg.mins:"đi bộ "+lg.mins} phút</small></span>`:"<span></span>"}
-    <span class="rmeta">${esc(cat(p).name)} › ${esc(kindName(p))} · ${esc(priceTxt(p))} · dừng ~${p.mins||20} phút${extra}<br>${tags.join("")}</span>
+    <span class="rmeta">${esc(priceTxt(p))} · dừng ~${p.mins||20} phút${extra}<br>${tags.join("")}</span>
     <span class="racts"><button class="sw" role="switch" aria-checked="${inPlan}" ${inPlan?`data-rm="${esc(p.id)}"`:`data-add="${esc(p.id)}"${opts.insertAfter!==undefined?` data-after="${opts.insertAfter}"`:""}`}><i></i><span>${inPlan?"Trong lịch trình":(opts.insertAfter!==undefined&&planItems().length?"Chèn vào lịch trình":"Thêm vào lịch trình")}</span></button>
-    <a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Mở trên Maps</a>
+    <a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Mở trên Maps</a>${canWrite!==false?`<button class="btn ghost" type="button" data-pedit="${esc(p.id)}" title="Sửa tên, danh mục, giá, giờ bán, vị trí…">✎ Sửa thông tin</button>`:""}
     ${opts.recat?catSelect(p,`data-recat="${esc(p.id)}"`):""}</span></li>`;
 }
 function wantFilter(id){return id==="any"||!id?(()=>true):(p=>p.cat===id);}
@@ -1780,6 +1866,14 @@ function renderCheck(){
   const nextIdx=R.rows.findIndex(r=>!done[r.p.id]);
   const left=R.rows.filter(r=>!done[r.p.id]).reduce((a,r)=>a+r.dwell,0);
   $("ckprog").innerHTML=n?`<strong>Đã đi ${dn}/${n} điểm</strong> · ${dn===n?"Hoàn thành, no nê rồi!":"còn khoảng "+Math.floor(left/60)+"h"+String(left%60).padStart(2,"0")+" (chưa tính di chuyển)"}<div class="bar" style="margin-top:8px"><i style="width:${Math.round(dn/n*100)}%"></i></div>`:"";
+  {const box=$("ckdone");if(box){if(n&&dn===n){const tot=R.total!=null?R.total:0;
+    const H=new Date().getHours(),pref=H<5?["bia-bar","an-vat","do-ngot"]:H<10?["ca-phe","an-sang","do-ngot"]:H<14?["bua-chinh","ca-phe","do-ngot"]:H<17?["ca-phe","do-ngot","an-vat"]:H<22?["bia-bar","do-ngot","an-vat"]:["bia-bar","an-vat","do-ngot"];
+    const opts=pref.filter(id=>CATS[id]&&!CATS[id].hidden);
+    box.innerHTML=`<div class="tourdone"><div class="tdh"><span aria-hidden="true">🎉</span><div><b>Hoàn thành tour!</b><span>${n} điểm${R.walk?` · đi bộ ${distTxt(R.walk)}`:""}${R.food?` · ~${fmtK(R.food)}/người`:""}</span></div></div>
+      <p class="tdq">Còn sức? Gợi ý điểm tiếp theo gần ${esc(R.rows[n-1].p.name)}:</p>
+      <div class="tdopts">${opts.map(id=>`<button type="button" class="chip" data-goon="${esc(id)}">${catIcon(CATS[id])} ${esc(CATS[id].name)}</button>`).join("")}</div>
+      <div class="tdbtns"><button type="button" class="abtn a-cancel" data-tourend>Kết thúc tour</button></div></div>`;}else box.innerHTML="";}}
+  {const a=$("tgpush"),h=tgHref(R);a.hidden=!h;if(h)a.href=h;}
   $("cklist").innerHTML=!n?`<li class="empty">Chưa có lịch trình. Quay lại tab “Lên kế hoạch” để thêm điểm.</li>`:R.rows.map((r,i)=>{
     const p=r.p,d=!!done[p.id],nx=i===nextIdx;
     const url=`https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat},${p.lng}`;
@@ -1809,6 +1903,23 @@ function goList(){
   const cx=goCtx();return Object.values(P).filter(p=>visible(p)&&f(p)&&hav(ref,p)>15&&!cx.ids.has(p.id)).sort((a,b)=>hav(ref,a)-hav(ref,b)).slice(0,40)
     .sort((a,b)=>goScore(a,ref,nm,cx)-goScore(b,ref,nm,cx)).slice(0,12);
 }
+function nextBoxHTML(it,cx,nxt){
+  if(!cx.n&&!nxt)return "";
+  const tot=it.length,done=S.done||{},full=Math.min(10,Math.round(cx.eaten)),
+    lvl=full>=8?["Khá no","hi"]:full>=4?["Vừa bụng","mid"]:["Còn đói","lo"];
+  let h=`<section class="nbx" aria-label="Tiến độ tour">`;
+  if(cx.n){
+    h+=`<div class="nbx-row"><span class="nbx-k">Tiến độ</span><span class="nbx-v"><b>${cx.n}/${tot}</b> <span>điểm</span></span></div>
+    <div class="nbx-steps" style="--n:${tot}">${it.map(x=>`<i class="${done[x.id]?"on":""}"></i>`).join("")}</div>
+    <div class="nbx-row"><span class="nbx-k">Độ no</span><span class="nbx-v nbx-${lvl[1]}">${lvl[0]}</span></div>
+    <div class="nbx-meter" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${full}"><i style="width:${100-full*10}%"></i></div>
+    <p class="nbx-tip">${full>=8?"Nên chọn món nhẹ. ":""}Gợi ý đã bỏ qua các điểm đã đến và món vừa ăn.</p>`;}
+  if(nxt){const lg=leg(S.here,nxt);
+    h+=`<button type="button" class="nbx-next" data-sel="${esc(nxt.id)}"><span class="nbx-ic" aria-hidden="true">${icon(nxt)}</span>
+      <span class="nbx-nt"><small>Điểm tiếp theo</small><b data-noi18n>${esc(nxt.name)}</b>${ENG(nxt)}</span>
+      <span class="nbx-go"><b>${distTxt(lg.m)}</b><small>${lg.ride?"nên đi xe":"đi bộ "+lg.mins+" phút"}</small></span></button>`;}
+  return h+`</section>`;
+}
 function renderGo(){
   if(!S.here){const dn=planItems().map((x,i)=>[x,i]).filter(([x])=>(S.done||{})[x.id]).pop();if(dn){const q=P[dn[0].id];S.here={lat:q.lat,lng:q.lng,label:`${dn[1]+1}. ${q.name} (điểm vừa xong)`,idx:dn[1]};}}
   const it=planItems();
@@ -1819,7 +1930,7 @@ function renderGo(){
   $("want").innerHTML=cats.map(c=>`<button class="chip big" data-want="${esc(c.id)}" aria-pressed="${S.want===c.id}">${catIcon(c)} ${esc(c.name)}</button>`).join("")+`<button class="chip big" data-want="any" aria-pressed="${S.want==="any"}">Gì cũng được</button>`;
   if(!S.here){$("gresults").innerHTML=`<li class="empty">Chọn vị trí của bạn trước để xem gợi ý gần nhất.</li>`;$("nextbox").innerHTML="";return;}
   const after=S.here.idx!=null?S.here.idx:nearestPlanIdx(S.here),cx=goCtx(),nd=it.findIndex(x=>!(S.done||{})[x.id]),nxt=cx.n&&nd>=0?P[it[nd].id]:(it[after+1]?P[it[after+1].id]:null);
-  $("nextbox").innerHTML=(cx.n?`<div class="banner">Đã đi ${cx.n}/${it.length} điểm · độ no ~${Math.round(cx.eaten)}${cx.eaten>=8?". Bạn đã khá no, gợi ý ưu tiên món nhẹ.":"."} Gợi ý đã loại các điểm đã đến và hạn chế lặp loại món vừa ăn.</div>`:"")+(nxt?`<div class="banner">Điểm tiếp theo: <strong>${esc(nxt.name)}</strong>, cách ${distTxt(leg(S.here,nxt).m)} (${leg(S.here,nxt).ride?"nên đi xe":"đi bộ "+leg(S.here,nxt).mins+" phút"}).</div>`:"");
+  $("nextbox").innerHTML=nextBoxHTML(it,cx,nxt);
   $("gresults").innerHTML=goList().map(p=>resultHTML(p,S.here,{now:nowMin(),insertAfter:it.length?after:undefined})).join("")||`<li class="empty">Không có gợi ý phù hợp gần đây.</li>`;
 }
 
@@ -1846,7 +1957,7 @@ function renderData(){
   $("dtable").innerHTML=`<thead><tr><th><input type="checkbox" id="checkall" aria-label="Chọn tất cả đang hiện"></th><th>Địa điểm</th><th>Danh mục</th><th>Giá từ (k)</th><th>đến (k)</th><th>Dừng (phút)</th><th>Chay</th><th>Có thịt</th><th>Thịt lợn</th><th>Rượu bia</th><th>Ẩn</th></tr></thead><tbody>`+
     shown.map(p=>{const id=esc(p.id);return `<tr class="${p.hidden?"hid":""}">
       <td><input type="checkbox" data-check="${id}" ${checked.has(p.id)?"checked":""} aria-label="Chọn"></td>
-      <td class="nm"><button class="rname" data-sel="${id}">${esc(p.name)}</button><small>${esc((p.src||[]).join(", "))}${p.note?" · "+esc(p.note):""}</small></td>
+      <td class="nm"><button class="rname" data-sel="${id}">${esc(p.name)}</button><small>${esc((p.src||[]).join(", "))}${p.note?` · <span data-noi18n>${esc(TX(p,"note"))}</span>`:""}</small></td>
       <td>${catSelect(p,`data-recat="${id}"`)}</td>
       <td><input type="number" step="5" data-f="pmin" data-id="${id}" value="${Math.round((p.pmin||0)/1000)}" ${dis}></td>
       <td><input type="number" step="5" data-f="pmax" data-id="${id}" value="${Math.round((p.pmax||0)/1000)}" ${dis}></td>
@@ -1885,6 +1996,7 @@ function initMap(){
   MAP.on("click",e=>{
     const lat=e.latlng.lat,lng=e.latlng.lng;
     if(NP&&NP.picking){npPicked(lat,lng);return;}
+    if(ED&&ED.picking){edPicked(lat,lng);return;}
     if(S.sel){S.sel=null;render();return;}
     if(S.tab==="go"){stopGeo();S.here={lat,lng,label:"điểm đã chạm trên bản đồ",idx:null};render();}
 
@@ -2030,7 +2142,7 @@ function popInner(p){
   const inPlan=S.plan.some(x=>x.id===p.id),url=safeUrl(p.url)||`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
   const near=!p.addr&&ROAD?ROAD.nearestName(p.lat,p.lng,80):"";const addr=p.addr||(near?`Gần ${near}`:`Chưa có địa chỉ · tọa độ ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`);
   let dist="";const ref=S.tab==="go"&&S.here?S.here:null;if(ref){const lg=leg(ref,p);dist=` · ${distTxt(lg.m)}, ${lg.ride?"nên đi xe":"đi bộ "+lg.mins+" phút"}`;}
-  return `<div class="pop"><div class="ph"><div><div class="pn"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}</div><div class="pm">${esc(cat(p).name)} · ${esc(priceTxt(p))}${dist}</div></div><button class="x" data-sel="${esc(p.id)}" aria-label="Đóng">✕</button></div><p class="pa">${esc(addr)}</p>${memoLine(p)}${addedLine(p)}<div class="pb"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Đi đến Google Maps</a><button class="sw" role="switch" aria-checked="${inPlan}" ${inPlan?`data-rm="${esc(p.id)}"`:`data-add="${esc(p.id)}"`}><i></i><span>${inPlan?"Trong lịch trình":"Thêm vào lịch trình"}</span></button></div></div>`;
+  return `<div class="pop"><div class="ph"><div><div class="pn"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}</div><div class="pm">${esc(cat(p).name)} · ${esc(priceTxt(p))}${dist}</div></div><button class="x" data-sel="${esc(p.id)}" aria-label="Đóng">✕</button></div><p class="pa">${esc(addr)}</p>${memoLine(p)}${addedLine(p)}${canWrite!==false?`<p class="padded"><button type="button" class="linkbtn" data-pedit="${esc(p.id)}">✎ Sửa thông tin quán</button></p>`:""}<div class="pb"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Đi đến Google Maps</a><button class="sw" role="switch" aria-checked="${inPlan}" ${inPlan?`data-rm="${esc(p.id)}"`:`data-add="${esc(p.id)}"`}><i></i><span>${inPlan?"Trong lịch trình":"Thêm vào lịch trình"}</span></button></div></div>`;
 }
 function renderMap(){
   $("fit").innerHTML=[["plan",S.tab==="go"?"Quanh tôi":S.tab==="lib"?"Vừa tour":S.tab==="rank"?"Vừa bảng xếp hạng":"Vừa lịch trình"],["oq","Phố cổ"],["all","Toàn bộ"]].map(([id,l])=>`<button class="chip" data-fit="${id}" aria-pressed="${S.fit===id}">${l}</button>`).join("");
@@ -2101,7 +2213,7 @@ function renderRank(){
   $("rklist").innerHTML=ids.length?ids.map((id,i)=>{const p=P[id];
     return `<li class="rkcard ${i<3?"top"+(i+1):""}" data-ri="${i}">${ed?`<button class="grip" type="button" data-rgrip="${i}" aria-label="Kéo để đổi hạng: ${esc(p.name)} (hoặc phím mũi tên lên, xuống)" title="Giữ và kéo để đổi hạng"><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button>`:""}
       <span class="rkn">${i+1}</span>
-      <button class="rkbody" type="button" data-rkopen="${esc(id)}"><span class="iname"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}</span><span class="imeta">${esc(cat(p).name)} › ${esc(kindName(p))} · ${esc(priceTxt(p))}</span>${p.memo?`<span class="imeta">📝 ${esc(p.memo)}</span>`:""}</button>
+      <button class="rkbody" type="button" data-rkopen="${esc(id)}"><span class="iname"><span aria-hidden="true">${icon(p)}</span> ${esc(p.name)}${ENG(p)}</span><span class="imeta">${esc(cat(p).name)} › ${esc(kindName(p))} · ${esc(priceTxt(p))}</span>${p.memo?`<span class="imeta">📝 ${esc(p.memo)}</span>`:""}</button>
       <span class="rkact">${S.plan.some(x=>x.id===id)?`<span class="rkin" title="Đã có trong lịch trình">✓</span>`:`<button class="icon" data-add="${esc(id)}" title="Thêm vào lịch trình" aria-label="Thêm ${esc(p.name)} vào lịch trình">+</button>`}${ed?`<button class="icon" data-rkdel="${esc(id)}" title="Bỏ khỏi bảng xếp hạng" aria-label="Bỏ ${esc(p.name)} khỏi bảng xếp hạng">✕</button>`:""}</span></li>`;}).join("")
     :`<li class="empty">Chưa có quán nào trong bảng xếp hạng ${k==="all"?"chung":"“"+esc((CATS[k]||{}).name||"")+"”"}.${ed?" Bấm “Thêm quán” để bắt đầu.":""}</li>`;
   if(!ed){$("rkadd").innerHTML="";return;}
@@ -2157,16 +2269,19 @@ function askConfirm(msg,okLabel,danger){return new Promise(res=>{
   w.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-c]");if(b)done(b.dataset.c==="1");else if(e.target===w)done(false);});
   document.addEventListener("keydown",key,true);document.body.appendChild(w);w.querySelector('[data-c="1"]').focus();});}
 /* thư viện: tab Mẫu / Tùy chỉnh; thẻ xem trước gọn, bấm vào thì mở rộng hết cỡ và vẽ tour trên bản đồ */
-const isCustomTour=t=>t.kind==="custom"||(t.kind!=="template"&&/^t-[a-z0-9]{7,}$/.test(t.id));
+/* tour mẫu: bộ sưu tập chung "tours", chỉ quản trị viên sửa. Tour tùy chỉnh: riêng từng người, lưu ở data/users/<id>/t-… */
+const isCustomTour=t=>!!t.mine;
+const canEditTour=t=>t&&(t.mine?!!UID:canWrite!==false);
+const tourPath=(id,mine)=>mine?"data/users/"+UID+"/"+id:"tours/"+id;
 function renderLib(){
-  const dis=canWrite===false;
+  const isAdm=canWrite!==false;
   if(!loadedT){$("tours").innerHTML=`<p class="empty">Đang tải thư viện…</p>`;return;}
   const all=tourList(),tpl=all.filter(t=>!isCustomTour(t)),cus=all.filter(isCustomTour);
   const seg=S.libSeg==="custom"?"custom":"tpl",list=seg==="custom"?cus:tpl;
   $("libseg").innerHTML=[["tpl","Mẫu",tpl.length],["custom","Tùy chỉnh",cus.length]].map(([k,l,n])=>`<button role="tab" data-libseg="${k}" aria-selected="${seg===k}">${l}<span>${n}</span></button>`).join("");
   const strip=stops=>stops.slice(0,9).map(x=>`<i style="--c:${color(P[x.id])}" title="${esc(P[x.id].name)}">${icon(P[x.id])}</i>`).join("")+(stops.length>9?`<i class="more">+${stops.length-9}</i>`:"");
   $("tours").innerHTML=list.map(t=>{
-    const stops=(t.stops||[]).filter(x=>P[x.id]),ready=stops.length>0,id=esc(t.id),open=S.libOpen===t.id;
+    const stops=(t.stops||[]).filter(x=>P[x.id]),ready=stops.length>0,id=esc(t.id),open=S.libOpen===t.id,dis=!canEditTour(t);
     if(S.editTour===t.id&&!dis)return `<div class="tour open"><div class="tedit">
       <label class="lbl">Tên tour<input class="inp" id="te-name" value="${esc(t.name)}"></label>
       <div class="grid2"><label class="lbl">Khung giờ<select class="inp" id="te-slot">${SLOTS.map(s=>`<option ${s===t.slot?"selected":""}>${s}</option>`).join("")}</select></label>
@@ -2176,24 +2291,28 @@ function renderLib(){
     const R=ready?computeRows(stops,t.start||"08:00"):null;
     const stat=ready?`${stops.length} điểm · ${Math.floor(R.total/60)}h${String(R.total%60).padStart(2,"0")} · ~${fmtK(R.food)}/người`:"Chưa có điểm dừng";
     const head=`<button class="thead" data-topen="${id}" aria-expanded="${open}"><span class="slot">${esc(t.slot||"")} · từ ${esc(t.start||"")}</span>
-      <span class="tname">${esc(t.name)}</span>
+      <span class="tname">${esc(TX(t,"name"))}</span>
       <span class="st">${stat}${ready?"":` <span class="badge">Đang soạn</span>`}</span>
       ${ready?`<span class="tstrip" aria-hidden="true">${strip(stops)}</span>`:""}
       <span class="tchev" aria-hidden="true"></span></button>`;
     if(!open)return `<div class="tour">${head}</div>`;
     return `<div class="tour open">${head}
-      ${t.desc?`<p class="tdesc">${esc(t.desc)}</p>`:""}
+      ${t.desc?`<p class="tdesc">${esc(TX(t,"desc"))}</p>`:""}
       ${ready?`<div class="tmeta">Đi bộ ${distTxt(R.walk)}${R.ride?` · đi xe ${distTxt(R.ride)}`:""} · kết thúc ${hm(R.end)}</div>
       <ol class="tstops">${R.rows.map((r,i)=>`<li><span class="tn" style="background:${color(r.p)}">${i+1}</span><span class="tt">${hm(r.arrive)}</span><span class="tp"><span aria-hidden="true">${icon(r.p)}</span> ${esc(r.p.name)}<small>${esc(cat(r.p).name)} · ${fmtK(r.price)} · ${r.dwell} phút</small></span></li>`).join("")}</ol>`:`<p class="tdesc">Tour này chưa có điểm. Soạn lịch trình ở Lên kế hoạch rồi bấm “Lưu lịch trình hiện tại vào đây”.</p>`}
       <div class="btns">
         <button class="btn primary" data-tuse="${id}" ${ready?"":"disabled"}>Dùng tour này</button>
-        ${dis?"":`${ready?`<button class="btn ghost" data-tdup="${id}">Nhân bản để sửa</button>`:""}<button class="btn ghost" data-tfill="${id}">Lưu lịch trình hiện tại vào đây</button><button class="btn ghost" data-tedit="${id}">Sửa</button><button class="btn ghost tdelbtn" data-tdel="${id}" aria-label="Xóa tour khỏi thư viện">✕ Xóa</button>`}
-      </div></div>`;}).join("")||(seg==="custom"?`<p class="empty">Chưa có tour tùy chỉnh. Soạn lịch trình ở tab Lên kế hoạch rồi bấm “Lưu thành tour”.</p>`:`<p class="empty">Chưa có tour mẫu.</p>`);
-  $("libbtns").innerHTML=dis?"":`<button class="btn" id="newtour">+ Tạo tour mới</button>`;
+        ${ready&&UID?`<button class="btn ghost" data-tdup="${id}">${t.mine?"Nhân bản":"Nhân bản để tùy chỉnh"}</button>`:""}${dis?"":`<button class="btn ghost" data-tfill="${id}">Lưu lịch trình hiện tại vào đây</button><button class="btn ghost" data-tedit="${id}">Sửa</button><button class="btn ghost tdelbtn" data-tdel="${id}" aria-label="Xóa tour khỏi thư viện">✕ Xóa</button>`}
+      </div></div>`;}).join("")||(seg==="custom"?(UID?`<p class="empty">Chưa có tour tùy chỉnh của bạn. Soạn lịch trình ở tab Lên kế hoạch rồi bấm “Lưu thành tour”, hoặc nhân bản một tour mẫu để sửa.</p>`:`<p class="empty">Đăng nhập để lưu tour tùy chỉnh của riêng bạn.</p>`):`<p class="empty">Chưa có tour mẫu.</p>`);
+  $("libbtns").innerHTML=UID?`<button class="btn" id="newtour">+ Tạo tour mới</button>`:"";
+  {const h=$("libnote");if(h)h.textContent=seg==="tpl"?(isAdm?"Bạn là quản trị viên: sửa được tour mẫu.":"Tour mẫu chỉ xem. Muốn sửa, bấm “Nhân bản để tùy chỉnh”."):"Tour tùy chỉnh chỉ bạn thấy và sửa được.";}
 }
-async function saveTour(id,body,create){
-  if(!DB)return false;let ok=false;
-  await write("tours/"+id,async()=>{await (create?DB.collection("tours").doc(id).set(body):DB.collection("tours").doc(id).update(body));ok=true;});
+async function saveTour(id,body,create,mine){
+  if(!DB)return false;if(mine===undefined)mine=!!(TOURS[id]&&TOURS[id].mine);
+  if(mine&&!UID){toast("Đăng nhập để lưu tour của riêng bạn.");return false;}
+  const path=tourPath(id,mine);let ok=false;
+  await write(path,async()=>{await (create?DB.doc(path).set(body):DB.doc(path).update(body));ok=true;});
+  if(ok){TOURS[id]=Object.assign({},TOURS[id]||{},{id},body,{mine});}
   return ok;
 }
 const planSnapshot=()=>planItems().map(x=>{const o={id:x.id};if(x.price!=null)o.price=x.price;if(x.mins!=null)o.mins=x.mins;return o;});
@@ -2216,6 +2335,7 @@ function moveTabInd(force){
   try{ind.animate([Object.assign(fr(prev),{borderRadius:"14px"}),Object.assign(fr(squash),{borderRadius:"999px",offset:.45}),Object.assign(fr(r),{borderRadius:"14px"})],{duration:240,easing:"cubic-bezier(.4,0,.2,1)"});}catch(e){}
 }
 addEventListener("resize",()=>moveTabInd(true));
+addEventListener("lonton-lang",()=>{try{render();}catch(e){}});
 
 /* ---------- master render ---------- */
 /* kéo thả để đổi thứ tự lịch trình (chuột và cảm ứng); phím ↑/↓ trên tay nắm cho bàn phím */
@@ -2258,6 +2378,9 @@ addEventListener("resize",()=>moveTabInd(true));
 })();
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="memo-txt")S.memoDraft=e.target.value;});
 function render(){
+  try{window.LontonNames=new Set(Object.values(P).map(p=>String(p.name||"").trim()));}catch(e){}
+  document.querySelectorAll(".sbcreate,.sbitem[data-imopen],.dthead,[data-npopen=\"plan\"]").forEach(b=>{b.hidden=canWrite===false;});
+  {const l=document.querySelector(".top .sbitem[data-imopen]");if(l&&l.previousElementSibling&&l.previousElementSibling.classList.contains("sblabel"))l.previousElementSibling.hidden=canWrite===false;}
   const memoFocus=document.activeElement&&document.activeElement.id==="memo-txt";
   {const ab=$("addbody"),at=$("addtoggle");if(ab&&at){ab.hidden=!S.addOpen;at.setAttribute("aria-expanded",!!S.addOpen);at.setAttribute("aria-label",S.addOpen?"Thu gọn phần thêm địa điểm":"Mở phần thêm địa điểm");}}
   if(S.tab==="check")S.tab="go";
@@ -2268,7 +2391,7 @@ function render(){
   const T=(f)=>{try{f();}catch(err){console.error(err);if(!T.shown){T.shown=1;toast("Lỗi hiển thị: "+(err&&err.message||err));}}};
   T(renderProfile);
   if(S.tab==="plan"){T(renderPlan);T(renderAdd);}else if(S.tab==="go"){T(renderCheck);T(renderGo);}else if(S.tab==="lib")T(renderLib);else if(S.tab==="rank")T(renderRank);else T(renderData);
-  {const sv=$("saveastour");if(sv){sv.disabled=canWrite===false||!planItems().length;sv.setAttribute("aria-expanded",!!S.saveOpen);}}
+  {const sv=$("saveastour");if(sv){sv.disabled=!UID||!planItems().length;sv.setAttribute("aria-expanded",!!S.saveOpen);}}
   T(renderSaveTour);
   T(renderMap);updSum();save();
   if(memoFocus){const t=$("memo-txt");if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}}
@@ -2277,7 +2400,7 @@ function render(){
 function guessSlot(hhmm){const h=+(String(hhmm||"").split(":")[0]);return h<7?"Sáng sớm":h<12?"Buổi sáng":h<17?"Buổi chiều":"Buổi tối";}
 function renderSaveTour(){
   const box=$("savetour");if(!box)return;
-  const open=S.tab==="plan"&&S.saveOpen&&planItems().length&&canWrite!==false;
+  const open=S.tab==="plan"&&S.saveOpen&&planItems().length&&!!UID;
   if(!open){if(!box.hidden){box.hidden=true;box.innerHTML="";}return;}
   if(!box.hidden&&box.querySelector("#st-name"))return; /* giữ nguyên chữ đang gõ */
   const n=planItems().length,def=guessSlot(S.start);
@@ -2300,12 +2423,13 @@ function setStatus(m){const el=$("status");el.hidden=!m;el.textContent=m||"";}
 
 /* ---------- events ---------- */
 async function onDocClick(e){
-  const el=e.target.closest("[data-tab],[data-diet],[data-pcat],[data-want],[data-fit],[data-add],[data-rm],[data-sel],[data-up],[data-down],[data-del],[data-dcat],[data-color],[data-cdel],[data-swap],[data-swapto],[data-swaplvl],[data-pkind],[data-zoom],[data-ck],[data-issue],[data-memo],[data-memosave],[data-memocancel],[data-itype],[data-fix],[data-skip],[data-tuse],[data-tprev],[data-tfill],[data-tedit],[data-tsave],[data-tcancel],[data-tdel],#newtour,#saveastour,[data-rkseg],[data-rkadd],[data-rkdel],[data-rkopen],[data-rktoggle],[data-tdup],[data-topen],[data-libseg],#stsave,#stcancel,#ckreset,#mapfab,#mapclose,#mapfull,#addtoggle,#sumtoggle,#more,#bulkmove,#bulknone");
+  const el=e.target.closest("[data-tab],[data-diet],[data-pcat],[data-want],[data-fit],[data-add],[data-rm],[data-sel],[data-up],[data-down],[data-del],[data-dcat],[data-color],[data-cdel],[data-swap],[data-swapto],[data-swaplvl],[data-pkind],[data-zoom],[data-ck],[data-issue],[data-memo],[data-memosave],[data-memocancel],[data-itype],[data-fix],[data-skip],[data-tuse],[data-tprev],[data-tfill],[data-tedit],[data-tsave],[data-tcancel],[data-tdel],#newtour,#saveastour,[data-swapall],[data-goon],[data-tourend],[data-rkseg],[data-rkadd],[data-rkdel],[data-rkopen],[data-rktoggle],[data-tdup],[data-topen],[data-libseg],#stsave,#stcancel,#ckreset,#mapfab,#mapclose,#mapfull,#addtoggle,#sumtoggle,#more,#bulkmove,#bulknone");
   if(!el)return;const d=el.dataset;
   if(d.zoom){return;}
   if(moved&&el.closest("#map"))return;
-  if(d.swap==null&&d.swapto==null&&d.swaplvl==null&&!d.sel)S.swapIdx=null;
+  if(d.swap==null&&d.swapto==null&&d.swaplvl==null&&d.swapall==null&&!d.sel)S.swapIdx=null;
   if(d.swaplvl){S.swapLvl=d.swaplvl;render();return;}
+  if(d.swapall!=null){S.swapAll=d.swapall==="1";render();return;}
   if(d.pkind){S.pkind=d.pkind;render();return;}
   if(d.issue){S.issueId=S.issueId===d.issue?null:d.issue;S.issueType="closed";render();return;}
   if(d.memo){S.memoId=S.memoId===d.memo?null:d.memo;S.memoDraft=null;render();setTimeout(()=>{const t=$("memo-txt");if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}},30);return;}
@@ -2317,12 +2441,12 @@ async function onDocClick(e){
   if(d.swap!=null){S.swapIdx=S.swapIdx===+d.swap?null:+d.swap;S.swapLvl="kind";render();return;}
   if(d.swapto){const it=planItems()[+d.swapi];if(it&&P[d.swapto]){const old=P[it.id].name;S.plan[S.plan.indexOf(it)]={id:d.swapto};S.swapIdx=null;toast("Đã đổi "+old+" sang "+P[d.swapto].name+".");}render();return;}
   if(d.tab){S.tab=d.tab;S.sel=null;S.fit="plan";if(d.tab!=="lib")S.preview=null;}
-  else if(d.tuse){const t=TOURS[d.tuse];if(!t)return;if(planItems().length&&!(await askConfirm("Thay lịch trình hiện tại bằng tour “"+t.name+"”?","Thay lịch trình")))return;
-    pushHist();S.plan=(t.stops||[]).map(x=>Object.assign({},x));S.done={};S.start=t.start||S.start;S.tab="plan";S.preview=null;S.fit="plan";toast("Đã mở tour “"+t.name+"”.");}
+  else if(d.tuse){const t=TOURS[d.tuse];if(!t)return;if(planItems().length&&!(await askConfirm("Thay lịch trình hiện tại bằng tour “"+TX(t,"name")+"”?","Thay lịch trình")))return;
+    pushHist();S.plan=(t.stops||[]).map(x=>Object.assign({},x));S.done={};S.tourId=d.tuse;S.start=t.start||S.start;S.tab="plan";S.preview=null;S.fit="plan";toast("Đã mở tour “"+TX(t,"name")+"”.");}
   else if(d.tprev){S.preview=d.tprev;S.fit="plan";lastFitKey="";}
   else if(d.tdup){const t=TOURS[d.tdup];if(!t)return;const id="t-"+Date.now().toString(36);
     const body={name:(t.name||"Tour")+" (bản sao)",slot:t.slot||"Tùy chọn",start:t.start||"08:00",desc:t.desc||"",stops:(t.stops||[]).map(x=>Object.assign({},x)),order:50,kind:"custom"};
-    if(!await saveTour(id,body,true))return;TOURS[id]=Object.assign({id},body);
+    if(!await saveTour(id,body,true,true))return;
     S.libSeg="custom";S.libOpen=id;S.preview=id;S.editTour=id;lastFitKey="";toast("Đã tạo bản sao trong Tùy chỉnh. Đổi tên, giờ ở đây; muốn đổi điểm thì bấm “Dùng tour này”, sửa rồi “Lưu lịch trình hiện tại vào đây”.");}
   else if(d.rkseg){S.rkSeg=d.rkseg;S.sel=null;lastFitKey="";}
   else if(d.rktoggle!=null){S.rkAdd=!S.rkAdd;S.rkq="";}
@@ -2331,13 +2455,14 @@ async function onDocClick(e){
   else if(d.rkdel){await saveRank(rankIds().filter(x=>x!==d.rkdel));return;}
   else if(d.libseg){S.libSeg=d.libseg;S.libOpen=null;S.preview=null;S.editTour=null;lastFitKey="";}
   else if(d.topen){const o=S.libOpen===d.topen?null:d.topen;S.libOpen=o;S.preview=o;S.fit="plan";lastFitKey="";if(o&&window.innerWidth<=980)S.mapOpen=true;}
-  else if(d.tfill){const t=TOURS[d.tfill];if(!t)return;const st=planSnapshot();if(!st.length){toast("Lịch trình đang trống. Soạn ở tab Lên kế hoạch trước.");return;}
-    if((t.stops||[]).length&&!(await askConfirm("Ghi đè các điểm hiện có của “"+t.name+"” bằng lịch trình hiện tại?","Ghi đè")))return;
-    await saveTour(d.tfill,{stops:st,start:S.start});toast("Đã lưu vào “"+t.name+"”.");return;}
-  else if(d.tedit){S.editTour=d.tedit;}
+  else if(d.tfill){const t=TOURS[d.tfill];if(!t||!canEditTour(t))return;const st=planSnapshot();if(!st.length){toast("Lịch trình đang trống. Soạn ở tab Lên kế hoạch trước.");return;}
+    if((t.stops||[]).length&&!(await askConfirm("Ghi đè các điểm hiện có của “"+TX(t,"name")+"” bằng lịch trình hiện tại?","Ghi đè")))return;
+    await saveTour(d.tfill,{stops:st,start:S.start});toast("Đã lưu vào “"+TX(t,"name")+"”.");return;}
+  else if(d.tedit){if(!canEditTour(TOURS[d.tedit]))return;S.editTour=d.tedit;}
   else if(d.tcancel){S.editTour=null;}
-  else if(d.tsave){const name=$("te-name").value.trim()||"Tour chưa đặt tên";await saveTour(d.tsave,{name,slot:$("te-slot").value,start:$("te-start").value||"08:00",desc:$("te-desc").value.trim()});S.editTour=null;toast("Đã lưu tour.");}
-  else if(d.tdel){const t=TOURS[d.tdel];if(!t||!(await askConfirm("Xóa tour “"+t.name+"” khỏi thư viện? Tour sẽ bị xóa hẳn khỏi cơ sở dữ liệu, không hoàn tác được.","Xóa tour",true)))return;let okDel=false;await write("tours/"+d.tdel,async()=>{await DB.collection("tours").doc(d.tdel).delete();okDel=true;});if(!okDel)return;delete TOURS[d.tdel];if(S.preview===d.tdel)S.preview=null;if(S.libOpen===d.tdel)S.libOpen=null;render();toast("Đã xóa tour.");return;}
+  else if(d.tsave){const name=$("te-name").value.trim()||"Tour chưa đặt tên",desc=$("te-desc").value.trim(),t0=TOURS[d.tsave]||{};const tb={name,slot:$("te-slot").value,start:$("te-start").value||"08:00",desc};
+    if(name!==t0.name&&t0.name_en)tb.name_en=null;if(desc!==(t0.desc||"")&&t0.desc_en)tb.desc_en=null;await saveTour(d.tsave,tb);S.editTour=null;toast("Đã lưu tour.");}
+  else if(d.tdel){const t=TOURS[d.tdel];if(!t||!canEditTour(t)||!(await askConfirm("Xóa tour “"+TX(t,"name")+"”"+(t.mine?"":" khỏi thư viện mẫu (mọi người sẽ không thấy nữa)")+"? Không hoàn tác được.","Xóa tour",true)))return;let okDel=false;const dp=tourPath(d.tdel,!!t.mine);await write(dp,async()=>{await DB.doc(dp).delete();okDel=true;});if(!okDel)return;delete TOURS[d.tdel];if(S.preview===d.tdel)S.preview=null;if(S.libOpen===d.tdel)S.libOpen=null;render();toast("Đã xóa tour.");return;}
   else if(el.id==="newtour"){const planHadItems=S.plan.length>0;/* sang tab Lên kế hoạch với lịch trình trống để dựng tour, rồi "Lưu thành tour" */
     if(S.plan.length){pushHist();}S.plan=[];S.swapIdx=null;S.preview=null;S.editTour=null;S.sel=null;S.tab="plan";S.fit="plan";S.addOpen=true;
     {const d=document.querySelector("details.add");if(d)d.open=true;}
@@ -2348,7 +2473,7 @@ async function onDocClick(e){
   else if(el.id==="stsave"){const st=planSnapshot();if(!st.length){S.saveOpen=false;render();return;}
     const name=($("st-name").value||"").trim()||"Tour của tôi",slot=$("st-slot").value||"Tùy chọn",start=$("st-start").value||S.start,desc=($("st-desc").value||"").trim();
     const id="t-"+Date.now().toString(36);el.disabled=true;
-    if(!await saveTour(id,{name,slot,start,desc,stops:st,order:50,kind:"custom"},true)){el.disabled=false;return;}
+    if(!await saveTour(id,{name,slot,start,desc,stops:st,order:50,kind:"custom"},true,true)){el.disabled=false;return;}
     S.saveOpen=false;S.tab="lib";S.libSeg="custom";S.libOpen=id;S.preview=id;S.fit="plan";toast(`Đã lưu “${name}” vào Thư viện (${slot}).`);setTimeout(()=>scrollTo({top:0,behavior:"smooth"}),0);}
   else if(d.diet)S.diet=d.diet;
   else if(d.pcat){S.pcat=d.pcat;S.pkind="any";}
@@ -2360,10 +2485,14 @@ async function onDocClick(e){
   else if(d.rm)S.plan=S.plan.filter(x=>x.id!==d.rm);
   else if(d.ck){S.done=Object.assign({},S.done||{},{[d.ck]:!(S.done||{})[d.ck]});
     if(S.done[d.ck]){const box=el.closest(".ckrow");const r=(box&&box.querySelector(".ckbox")||el).getBoundingClientRect();const ckid=d.ck;
-      setTimeout(()=>{const nb=document.querySelector(`#cklist .ckbox[data-ck="${CSS.escape(ckid)}"]`);if(nb){nb.classList.add("pop");const row=nb.closest(".ckrow");if(row)row.classList.add("pop");}
+      setTimeout(()=>{const nb=document.querySelector(`#cklist .ckbox[data-ck="${CSS.escape(ckid)}"]`);if(nb)nb.classList.add("ckpop");
         const all=planItems().every(x=>S.done[x.id]);confetti(r.left+r.width/2,r.top+r.height/2,all?140:46,all);if(all)toast("Hoàn thành cả hành trình! 🎉");},0);}
     if(S.done[d.ck]&&P[d.ck]){const pi=planItems().findIndex(x=>x.id===d.ck),q=P[d.ck];if(pi>=0)S.here={lat:q.lat,lng:q.lng,label:`${pi+1}. ${q.name}`,idx:pi};}}
   else if(el.id==="ckreset")S.done={};
+  else if(d.goon){const it=planItems(),last=it.length?P[it[it.length-1].id]:null;if(last){stopGeo();S.here={lat:last.lat,lng:last.lng,label:`${it.length}. ${last.name}`,idx:it.length-1};}
+    S.want=d.goon;S.fit="plan";render();setTimeout(()=>{const h=$("wanth");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});},50);toast("Đây là các quán gần điểm cuối. Bật “Chèn vào lịch trình” để đi tiếp.");return;}
+  else if(d.tourend!=null){if(!(await askConfirm("Kết thúc tour? Dấu tích trong check list sẽ được xoá, lịch trình vẫn giữ nguyên để dùng lại.","Kết thúc tour")))return;
+    S.done={};S.here=null;stopGeo();S.tab="plan";S.fit="plan";toast("Đã kết thúc tour. Cảm ơn và hẹn gặp lại!");}
   else if(el.id==="addtoggle")S.addOpen=!S.addOpen;
   else if(el.id==="sumtoggle")S.sumOpen=!S.sumOpen;
   else if(el.id==="mapfab")S.mapOpen=true;
@@ -2508,6 +2637,56 @@ async function imClick(e){const b=e.target.closest("button");if(!b||!IM)return;c
     IM.busy=false;imRender();toast(`Đã thêm ${IM.done} điểm mới từ file.`);render();}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-imopen]");if(b){e.stopPropagation();if(NP)npClose();imOpen();}},true);
 
+/* ---------- sửa thông tin một địa điểm (mở ngay tại chỗ, đóng là quay lại đúng chỗ đang xem) ---------- */
+let ED=null,EDM=null;
+function edOpen(id){const p=P[id];if(!p)return;if(canWrite===false){toast("Bạn chỉ có quyền xem.");return;}
+  ED={id,name:p.name||"",cat:p.cat,kind:p.kind||"other",pmin:p.pmin||0,pmax:p.pmax||0,mins:p.mins||20,when:p.when||"all",addr:p.addr||"",note:p.note||"",lat:p.lat,lng:p.lng,hidden:!!p.hidden,picking:false};edRender();}
+function edClose(){ED=null;if(EDM&&MAP){MAP.removeLayer(EDM);}EDM=null;const w=$("ed");if(w)w.remove();document.body.classList.remove("nppick");}
+function edMark(){if(!MAP)return;if(EDM)MAP.removeLayer(EDM);EDM=null;if(ED&&P[ED.id]&&(ED.lat!==P[ED.id].lat||ED.lng!==P[ED.id].lng))EDM=L.marker([ED.lat,ED.lng],{zIndexOffset:2000,interactive:false,icon:L.divIcon({className:"",iconSize:[30,30],iconAnchor:[15,28],html:`<span class="nppin"></span>`})}).addTo(MAP);}
+function edPicked(lat,lng){ED.lat=lat;ED.lng=lng;ED.picking=false;document.body.classList.remove("nppick");if(ED.wasFull===false&&mapFull){mapFull=false;render();}edMark();edRender();}
+function edRender(){
+  if(!ED)return;let w=$("ed");
+  if(!w){w=document.createElement("div");w.id="ed";w.className="np";document.body.appendChild(w);
+    w.addEventListener("input",e=>{const t=e.target,k=t.dataset.ed;if(!k||!ED)return;ED[k]=t.type==="checkbox"?t.checked:t.value;});
+    w.addEventListener("change",e=>{const t=e.target,k=t.dataset.ed;if(!k||!ED)return;ED[k]=t.type==="checkbox"?t.checked:t.value;});
+    w.addEventListener("click",edClick);w.addEventListener("keydown",e=>{if(e.key==="Escape"&&ED&&!ED.picking)edClose();});}
+  w.hidden=ED.picking;const p=P[ED.id]||{},moved=ED.lat!==p.lat||ED.lng!==p.lng;
+  const near=ROAD&&ROAD.nearestName?ROAD.nearestName(ED.lat,ED.lng,80):"";
+  const whenO=[["all","Cả ngày"],["am","Buổi sáng"],["mid","Buổi trưa"],["pm","Chiều tối"],["day","Giờ hành chính"]];
+  w.innerHTML=`<div class="npbox" role="dialog" aria-modal="true" aria-label="Sửa thông tin địa điểm">
+    <div class="nphead"><strong>Sửa thông tin</strong><button class="icon" data-edclose aria-label="Đóng">✕</button></div>
+    <div class="npbody">
+      <label class="stf">Tên<input data-ed="name" type="text" maxlength="80" value="${esc(ED.name)}"></label>
+      <div class="stf">Danh mục<div class="npcats">${catList().map(c=>`<button type="button" data-edcat="${esc(c.id)}" aria-pressed="${ED.cat===c.id}">${catIcon(c)} ${esc(c.name)}</button>`).join("")}</div></div>
+      <div class="strow"><label class="stf">Loại món<select data-ed="kind">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${k===ED.kind?"selected":""}>${esc(v)}</option>`).join("")}</select></label>
+      <label class="stf">Thường bán<select data-ed="when">${whenO.map(([k,v])=>`<option value="${k}" ${k===ED.when?"selected":""}>${v}</option>`).join("")}</select></label></div>
+      <div class="strow"><label class="stf">Giá thấp (đ)<input data-ed="pmin" type="number" step="5000" min="0" inputmode="numeric" value="${esc(ED.pmin)}"></label>
+      <label class="stf">Giá cao (đ)<input data-ed="pmax" type="number" step="5000" min="0" inputmode="numeric" value="${esc(ED.pmax)}"></label>
+      <label class="stf">Dừng (phút)<input data-ed="mins" type="number" step="5" min="5" inputmode="numeric" value="${esc(ED.mins)}"></label></div>
+      <label class="stf">Địa chỉ<input data-ed="addr" type="text" maxlength="160" value="${esc(ED.addr)}" placeholder="${esc(near?"Gần "+near:"")}"></label>
+      <label class="stf">Nhãn ngắn (hiện trong danh sách)<input data-ed="note" type="text" maxlength="60" value="${esc(ED.note)}" placeholder="vd: nổi tiếng, đông giờ trưa"></label>
+      <div class="stf">Vị trí<div class="edloc"><span>${moved?`<b class="okc">Đã chọn vị trí mới</b> · `:""}${esc(near?"Gần "+near:`${ED.lat.toFixed(5)}, ${ED.lng.toFixed(5)}`)}</span><button type="button" class="abtn a-lib" data-edpick>Chọn lại trên bản đồ</button></div></div>
+      <label class="nptoggle"><input data-ed="hidden" type="checkbox" ${ED.hidden?"checked":""}> Ẩn khỏi gợi ý</label>
+      ${p.editedAt?`<p class="imfile">Sửa lần cuối ${new Date(p.editedAt).toLocaleString("vi-VN")}${p.editedBy&&UID&&p.editedBy===UID?" bởi bạn":""}</p>`:""}
+    </div>
+    <div class="npfoot"><button class="abtn a-cancel" data-edclose>Quay lại</button><button class="abtn a-ok" data-edsave>Lưu thay đổi</button></div></div>`;
+}
+async function edClick(e){const b=e.target.closest("button");if(!b||!ED)return;const d=b.dataset;
+  if(d.edclose!=null){edClose();return;}
+  if(d.edcat){ED.cat=d.edcat;b.parentNode.querySelectorAll("[data-edcat]").forEach(x=>x.setAttribute("aria-pressed",x===b));return;}
+  if(d.edpick!=null){ED.picking=true;ED.wasFull=mapFull;document.body.classList.add("nppick");if(window.innerWidth<=980)S.mapOpen=true;if(!mapFull)mapFull=true;render();edRender();toast("Chạm vào bản đồ ở đúng chỗ quán.");return;}
+  if(d.edsave!=null){const p=P[ED.id];if(!p)return;const name=String(ED.name).trim();if(!name){toast("Tên không được để trống.");return;}
+    let pmin=Math.max(0,+ED.pmin||0),pmax=Math.max(0,+ED.pmax||0);if(pmax&&pmin>pmax)[pmin,pmax]=[pmax,pmin];
+    const nx={name,cat:ED.cat,kind:ED.kind,when:ED.when,pmin,pmax,mins:Math.max(5,+ED.mins||20),addr:String(ED.addr).trim(),note:String(ED.note).trim(),lat:ED.lat,lng:ED.lng,hidden:!!ED.hidden};
+    const patch={};for(const k in nx)if(nx[k]!==p[k]&&!(nx[k]===""&&p[k]==null))patch[k]=nx[k];
+    if(!Object.keys(patch).length){edClose();toast("Không có gì thay đổi.");return;}
+    if("note" in patch){patch.note_en=null;patch.note_vi=null;}
+    if("name" in patch&&p.name_en)patch.name_en=null;
+    patch.editedBy=UID||null;patch.editedAt=Date.now();b.disabled=true;
+    let ok=false;await write("places/"+ED.id,async()=>{await DB.collection("places").doc(ED.id).update(patch);ok=true;});
+    if(!ok){b.disabled=false;return;}
+    edClose();toast(`Đã lưu thông tin “${name}”.`);render();}}
+
 /* ---------- luồng riêng: tạo địa điểm mới (3 bước: vị trí → thông tin → xác nhận) ---------- */
 let NP=null,NPM=null;
 function npOpen(from){
@@ -2598,6 +2777,8 @@ async function npClick(e){
   }
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-npopen]");if(b){e.stopPropagation();npOpen(b.dataset.npopen);}},true);
+document.addEventListener("click",e=>{if(e.target.closest("[data-npcancelpick]")&&ED&&ED.picking){ED.picking=false;document.body.classList.remove("nppick");if(ED.wasFull===false&&mapFull){mapFull=false;render();}edRender();}},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pedit]");if(b){e.preventDefault();e.stopPropagation();edOpen(b.dataset.pedit);}},true);
 document.addEventListener("click",e=>{if(e.target.closest("[data-npcancelpick]")&&NP){NP.picking=false;document.body.classList.remove("nppick");if(NP.wasFull===false&&mapFull){mapFull=false;render();}npRender();}},true);
 /* vị trí người dùng: theo dõi liên tục cho tới khi bấm dừng hoặc tự chọn vị trí khác */
 let GEO=null,geoLast=0;
@@ -2652,7 +2833,9 @@ render();
   if(!DB){clearTimeout(timer);setStatus("Không mở được cơ sở dữ liệu ở đây. Hãy mở trang này trên claude.ai khi đã đăng nhập.");return;}
   const user=await C.use("user");
   if(user){try{UID=await user.id();}catch(e){} try{const w=await user.can("data.write");canWrite=w===null?null:!!w;}catch(e){}}
-  DB.collection("tours").onSnapshot(snap=>{TOURS={};snap.docs.forEach(d=>{TOURS[d.id]=Object.assign({id:d.id},d.data());});loadedT=true;render();},err=>{loadedT=true;});
+  let TPL={},MINE={};const mergeT=()=>{TOURS=Object.assign({},TPL,MINE);};
+  DB.collection("tours").onSnapshot(snap=>{TPL={};snap.docs.forEach(d=>{TPL[d.id]=Object.assign({id:d.id},d.data(),{mine:false});});mergeT();loadedT=true;render();},err=>{loadedT=true;render();});
+  if(UID)DB.collection("data/users/"+UID).onSnapshot(snap=>{MINE={};snap.docs.forEach(d=>{if(d.id.startsWith("t-"))MINE[d.id]=Object.assign({id:d.id},d.data(),{mine:true});});mergeT();render();},err=>{});
   DB.collection("rankings").onSnapshot(snap=>{RANK={};snap.docs.forEach(d=>{const v=d.data();RANK[d.id]=Array.isArray(v.ids)?v.ids.slice():[];});loadedR=true;if(S.tab==="rank")render();},err=>{loadedR=true;});
   DB.collection("categories").onSnapshot(snap=>{CATS={};snap.docs.forEach(d=>{CATS[d.id]=Object.assign({id:d.id},d.data());});loadedC=true;render();},err=>{});
   DB.collection("places").limit(1000).onSnapshot(snap=>{
@@ -2661,9 +2844,206 @@ render();
     if(!snap.metadata.fromCache){clearTimeout(timer);setStatus(snap.empty?"Cơ sở dữ liệu đang trống.":"");}
     render();
   },err=>{clearTimeout(timer);setStatus("Không đọc được cơ sở dữ liệu ("+(err&&err.code||"lỗi")+").");});
-  if(UID){try{const s=await DB.doc("data/users/"+UID+"/state").get();if(s.exists){const v=JSON.parse(JSON.stringify(s.data()||{}));lastRemote=JSON.stringify(v);Object.assign(S,{plan:v.plan||[],diet:v.diet||S.diet,people:v.people||S.people,start:v.start||S.start,tourPrice:v.tourPrice??S.tourPrice,done:v.done||S.done||{}});render();}}catch(e){}}
+  DB.doc("settings/telegram").get().then(s=>{const v=s&&s.exists?s.data():null,w=v&&v.worker;if(/^https:\/\//.test(w||"")){TGW=w.replace(/\/+$/,"");render();}}).catch(()=>{});
+  if(UID){try{const s=await DB.doc("data/users/"+UID+"/state").get();if(s.exists){const v=JSON.parse(JSON.stringify(s.data()||{}));lastRemote=JSON.stringify(v);Object.assign(S,{tourId:v.tourId||null,plan:v.plan||[],diet:v.diet||S.diet,people:v.people||S.people,start:v.start||S.start,tourPrice:v.tourPrice??S.tourPrice,done:v.done||S.done||{}});render();}}catch(e){}}
 })();
 })();
+</script>
+<script id="i18n">
+/* ---------- song ngữ Việt / English: dịch giao diện ngay trên trang (tên quán, mô tả tour giữ nguyên) ---------- */
+(function(){
+const EX={
+"Đi bộ & ăn Hà Nội":"Walk & eat Hanoi","LontonHanoi: Đi bộ & ăn Hà Nội":"LontonHanoi: Walk & eat Hanoi",
+"Quản trị viên":"Admin","Đăng xuất":"Sign out","Đăng nhập bằng Google":"Sign in with Google","Để lưu lịch trình và tour riêng của bạn":"To save your own plans and tours",
+"Tạo địa điểm":"Add a place","Điều hướng":"Navigate","Lên kế hoạch":"Plan","Đang đi":"On tour","Thư viện":"Library","Dữ liệu":"Data","Top":"Top",
+"Công cụ":"Tools","Nhập file dữ liệu":"Import data file","Xem các tour mẫu: sáng sớm, buổi chiều, đêm… trong Thư viện":"Browse template tours: early morning, afternoon, night… in the Library",
+"Khách":"Guests","Ăn được tất cả":"Eats everything","Không thịt lợn":"No pork","Phiêu lưu":"Adventurous","Halal":"Halal","Ăn chay":"Vegetarian",
+"Số người (cả bạn)":"People (including you)","Bắt đầu lúc":"Start time","Giá tour/khách (đ)":"Tour price per guest (VND)","Đi xe bằng":"Rides by",
+"Rẻ nhất (Grab xe máy hoặc ô tô)":"Cheapest (Grab bike or car)","GrabCar 4 chỗ":"GrabCar 4-seat","Xanh SM Car":"Xanh SM Car",
+"Bỏ trống nếu không bán":"Leave empty if not selling",
+"Tổng quan":"Overview","Kết thúc lúc":"Ends at","Tổng thời gian":"Total time","Đi bộ":"Walking","Ăn + vé mỗi người":"Food + tickets per person",
+"Đi xe cả nhóm (ước tính)":"Rides, whole group (est.)","Độ no":"Fullness","Nhẹ nhàng":"Light","Vừa no":"Satisfied","Rất no":"Very full","Quá sức":"Too much",
+"Cả nhóm":"Whole group","Lãi/khách":"Profit/guest","Doanh thu":"Revenue","Cách tính quãng đường và giá":"How distance and prices are calculated",
+"Lịch trình":"Itinerary","Sắp lại cho đi ngắn nhất":"Reorder for shortest route","Thư viện tour":"Tour library","Lưu thành tour":"Save as tour","Hoàn tác":"Undo","Xóa hết":"Clear all",
+"Chưa có điểm nào. Thêm từ danh sách bên dưới, chạm vào chấm trên bản đồ, hoặc mở một tour trong Thư viện.":"No stops yet. Add from the list below, tap a dot on the map, or open a tour from the Library.",
+"Thêm địa điểm":"Add places","Không thấy quán? Tạo địa điểm mới":"Can't find it? Add a new place","Tìm tên quán, món, địa danh…":"Search places, dishes, landmarks…",
+"Tất cả":"All","Ăn sáng":"Breakfast","Bữa chính":"Mains","Ăn vặt":"Snacks","Đồ ngọt":"Sweets","Cà phê":"Coffee","Món lạ":"Exotic","Món quốc tế":"International",
+"Chay":"Vegetarian","Bia & bar":"Beer & bars","Tham quan":"Sightseeing","Thịt chó/mèo":"Dog/cat meat","Chưa phân loại":"Uncategorized","Mọi loại":"All kinds",
+"Thêm vào lịch trình":"Add to itinerary","Trong lịch trình":"In itinerary","Chèn vào lịch trình":"Insert into itinerary","Mở trên Maps":"Open in Maps","✎ Sửa thông tin":"✎ Edit info","✎ Sửa thông tin quán":"✎ Edit place info",
+"thường bán buổi sáng":"usually mornings","thường bán buổi trưa":"usually lunchtime","thường bán chiều tối":"usually afternoon–evening","mở giờ hành chính":"office hours","hỏi món không thịt lợn":"ask for no-pork dishes",
+"Miễn phí":"Free","chưa có giá":"no price yet","/người":"/person",
+"Check list hành trình":"Tour checklist","Bỏ chọn hết":"Uncheck all","Chạm vào vòng tròn khi bạn đã đến/ăn xong điểm đó. Điểm tiếp theo được tô xanh kèm nút chỉ đường.":"Tap the circle when you've visited or eaten at a stop. The next stop is highlighted with a directions button.",
+"Tôi đang ở":"I'm at","Dùng vị trí hiện tại":"Use my location","Dừng theo dõi vị trí":"Stop tracking location","Tôi muốn":"I want","Gì cũng được":"Anything",
+"Top lựa chọn":"Top picks","Danh mục":"Categories","Thêm danh mục":"Add category","Tên danh mục mới":"New category name","Địa điểm":"Places","⬆ Nhập file":"⬆ Import file","+ Tạo địa điểm mới":"+ Add new place",
+"Đổi tên, màu, hoặc ẩn cả danh mục khỏi gợi ý. Xóa một danh mục sẽ chuyển các địa điểm của nó sang “Chưa phân loại”.":"Rename, recolour or hide a whole category from suggestions. Deleting a category moves its places to “Uncategorized”.",
+"Bản đồ":"Map","Vừa lịch trình":"Fit itinerary","Vừa tour":"Fit tour","Vừa bảng xếp hạng":"Fit ranking","Quanh tôi":"Around me","Phố cổ":"Old Quarter","Toàn bộ":"Everything",
+"Chạm vào bản đồ ở chỗ quán":"Tap the map where the place is","Hủy":"Cancel","Hiện quán trên bản đồ":"Show on map","Quán trong lịch trình":"Places in itinerary","Quán gợi ý theo lịch trình":"Suggested places","Tất cả các quán":"All places",
+"Dữ liệu đường ©":"Road data ©","Chú thích danh mục":"Category legend","Thu gọn":"Collapse","Mở":"Expand","Mở phần thêm địa điểm":"Open add places","Thu gọn phần thêm địa điểm":"Close add places","Nhóm lớn":"Main groups",
+"Sửa tên, danh mục, giá, giờ bán, vị trí…":"Edit name, category, price, hours, location…","Loại thư viện":"Library type","Danh mục xếp hạng":"Ranking category","Tìm trong cơ sở dữ liệu…":"Search the database…",
+"Xem bản đồ toàn màn hình":"View map full screen","Toàn màn hình":"Full screen","Thoát toàn màn hình":"Exit full screen","Thu nhỏ bản đồ":"Minimize map","Thu nhỏ":"Minimize","Mở bản đồ":"Open map",
+"Chọn nhóm quán hiện trên bản đồ":"Choose which places show on the map","Lọc quán trên bản đồ":"Filter places on map","Nhóm quán trên bản đồ":"Places on map","Hiện vị trí của tôi":"Show my location","Vị trí của tôi":"My location",
+"Đang theo dõi vị trí. Bấm để dừng":"Tracking location. Tap to stop","Đang theo dõi vị trí (bấm để dừng)":"Tracking location (tap to stop)","Tổng quan lịch trình":"Itinerary overview",
+"Mẫu":"Templates","Tùy chỉnh":"Custom","Bạn là quản trị viên: sửa được tour mẫu.":"You're an admin: you can edit template tours.","Tour mẫu chỉ xem. Muốn sửa, bấm “Nhân bản để tùy chỉnh”.":"Template tours are read-only. To change one, tap “Duplicate to customize”.",
+"Tour tùy chỉnh chỉ bạn thấy và sửa được.":"Only you can see and edit your custom tours.","Chưa có điểm dừng":"No stops yet","Đang soạn":"Draft","+ Tạo tour mới":"+ New tour",
+"Sáng sớm":"Early morning","Buổi sáng":"Morning","Buổi chiều":"Afternoon","Buổi tối":"Evening","Cả ngày":"Full day","Tùy chọn":"Flexible","Buổi trưa":"Lunchtime","Chiều tối":"Afternoon–evening","Giờ hành chính":"Office hours",
+"Dùng tour này":"Use this tour","Nhân bản để tùy chỉnh":"Duplicate to customize","Nhân bản":"Duplicate","Lưu lịch trình hiện tại vào đây":"Save current itinerary here","Sửa":"Edit","✕ Xóa":"✕ Delete","Xóa tour khỏi thư viện":"Delete tour from library",
+"Tên tour":"Tour name","Khung giờ":"Time slot","Bắt đầu":"Start","Mô tả":"Description","Lưu":"Save",
+"Đăng nhập để lưu tour tùy chỉnh của riêng bạn.":"Sign in to save your own custom tours.","Chưa có tour mẫu.":"No template tours yet.","Đang tải thư viện…":"Loading library…",
+"Chưa có tour tùy chỉnh của bạn. Soạn lịch trình ở tab Lên kế hoạch rồi bấm “Lưu thành tour”, hoặc nhân bản một tour mẫu để sửa.":"You have no custom tours yet. Build an itinerary in Plan and tap “Save as tour”, or duplicate a template tour to edit.",
+"Tour này chưa có điểm. Soạn lịch trình ở Lên kế hoạch rồi bấm “Lưu lịch trình hiện tại vào đây”.":"This tour has no stops yet. Build an itinerary in Plan, then tap “Save current itinerary here”.",
+"Đổi":"Swap","Bỏ":"Remove","Giá/người":"Price/person","Dừng":"Stay","phút":"min","Mở chỉ đường Google Maps":"Open Google Maps directions",
+"Giữ và kéo để đổi thứ tự":"Hold and drag to reorder","Ghi chú về quán":"Notes about this place","Đổi món cùng loại":"Swap for a similar dish","Đổi sang món cùng danh mục":"Swap for a dish in the same category",
+"Lưu ghi chú":"Save note","Ví dụ: quán hết sớm, nên gọi bánh cuốn không nhân, tránh món X vì hơi mặn…":"E.g. sells out early, order the plain rice rolls, skip dish X (too salty)…",
+"Mô tả (không bắt buộc)":"Description (optional)","Lưu vào Thư viện":"Save to Library","vd: cà phê, ăn vặt nhẹ rồi ăn tối":"e.g. coffee, light snacks, then dinner",
+"Tạo địa điểm mới":"Add a new place","Vị trí":"Location","Thông tin":"Details","Xác nhận":"Confirm","Quán nằm ở đâu?":"Where is it?","Chọn trên bản đồ":"Pick on map","Chỗ tôi đang đứng":"Where I am",
+"Hoặc dán link Google Maps, hay gõ “vĩ độ, kinh độ”":"Or paste a Google Maps link, or type “latitude, longitude”","Có cả danh sách quán?":"Have a whole list?","Nhập file dữ liệu ":"Import data file ",
+"để thêm hàng loạt, tự bỏ qua quán đã có.":"to add in bulk, skipping places already saved.","Tiếp":"Next","Đóng":"Close","Quay lại":"Back","✓ Đã có vị trí":"✓ Location set",
+"Tên địa điểm":"Place name","Giá mỗi người (đ)":"Price per person (VND)","Dừng (phút)":"Stay (min)","Ghi chú (không bắt buộc)":"Note (optional)","vd: Bún riêu cô Hà":"e.g. Bún riêu cô Hà","món nên gọi, giờ đông…":"what to order, busy hours…",
+"Thêm vào cuối lịch trình":"Add to end of itinerary","Lưu địa điểm":"Save place","Xem quán đó":"View that place","✓ Đã lấy tên từ link:":"✓ Name taken from link:",
+"Chưa có lịch trình. Quay lại tab “Lên kế hoạch” để thêm điểm.":"No itinerary yet. Go back to “Plan” to add stops.","Chọn điểm trong lịch trình…":"Choose a stop in the itinerary…",
+"Hoặc chạm vào bản đồ để đánh dấu chỗ bạn đứng.":"Or tap the map to mark where you are.","Chọn vị trí của bạn trước để xem gợi ý gần nhất.":"Set your location first to see the nearest suggestions.",
+"Không có gợi ý phù hợp gần đây.":"No suitable suggestions nearby.","Điểm tiếp theo":"Next stop","Điểm tiếp theo:":"Next stop:","Chỉ đường":"Directions","Có vấn đề?":"Problem?",
+"Quán đóng / hết món":"Closed / sold out","Quá đông, phải chờ":"Too busy, long wait","Đã no rồi":"Already full","Quá xa / mệt":"Too far / tired","Bỏ qua điểm này":"Skip this stop",
+"Quán cùng loại gần nhất":"Nearest similar places","Quán cùng bữa, gần nhất":"Nearest places for the same meal","Món nhẹ bụng":"Something light",
+"Chưa có quán nào trong bảng xếp hạng chung. Bấm “Thêm quán” để bắt đầu.":"No places in the overall ranking yet. Tap “Add places” to start.","+ Thêm quán vào bảng xếp hạng":"+ Add places to ranking","Thêm quán":"Add places",
+"Bỏ khỏi bảng xếp hạng":"Remove from ranking","Giữ và kéo để đổi hạng":"Hold and drag to change rank","Không còn quán nào phù hợp.":"No more matching places.","Đang tải…":"Loading…",
+"Tìm quán…":"Search places…","Ẩn khỏi gợi ý":"Hide from suggestions","Đã ẩn":"Hidden","Chuyển sang danh mục này":"Move to this category","Bỏ chọn":"Deselect","Giá từ (k)":"Price from (k)","đến (k)":"to (k)",
+"Có thịt":"Has meat","Thịt lợn":"Pork","Rượu bia":"Alcohol","Ẩn":"Hidden","Không":"No","Có thể có":"Maybe","Chủ yếu thịt lợn":"Mostly pork","Tên danh mục":"Category name","Xóa danh mục":"Delete category",
+"Chọn tất cả đang hiện":"Select all shown","Chọn":"Select","Chọn file":"Choose file","Kiểm tra trùng":"Check duplicates","Nhập":"Import","Chọn file danh sách quán":"Choose a list file",".json, .geojson hoặc .csv":".json, .geojson or .csv",
+"Dùng được file danh sách Google Maps đã xuất (như các file Cafe, Chay… trước đây), GeoJSON của Google Takeout, hoặc CSV có cột tên, lat, lng.":"Works with exported Google Maps lists (like the earlier Cafe, Chay… files), Google Takeout GeoJSON, or CSV with name, lat, lng columns.",
+"Chọn file khác":"Choose another file","Bỏ qua":"Skipped","Đã có":"Already saved","Lặp trong file":"Repeated in file","Ngoài Hà Nội":"Outside Hanoi","Thiếu tên hoặc tọa độ":"Missing name or coordinates","Xong":"Done",
+"Hoàn thành tour!":"Tour complete!","Kết thúc tour":"End tour","Hoàn thành cả hành trình! 🎉":"Whole tour complete! 🎉","Hoàn thành, no nê rồi!":"Done, nicely full!",
+"Sửa thông tin":"Edit info","Sửa thông tin địa điểm":"Edit place info","Tên":"Name","Loại món":"Dish type","Thường bán":"Usually open","Giá thấp (đ)":"Low price (VND)","Giá cao (đ)":"High price (VND)","Địa chỉ":"Address",
+"Nhãn ngắn (hiện trong danh sách)":"Short label (shown in lists)","Chọn lại trên bản đồ":"Re-pick on map","Lưu thay đổi":"Save changes","vd: nổi tiếng, đông giờ trưa":"e.g. famous, busy at lunch","Đã chọn vị trí mới":"New location picked",
+"Phở nước":"Phở (soup)","Phở cuốn / gỏi cuốn":"Phở cuốn / gỏi cuốn (fresh rice rolls)","Phở xào":"Stir-fried phở","Bún / miến / cháo":"Noodles / glass noodles / porridge","Bún chả":"Bún chả","Bún đậu":"Bún đậu (tofu noodles)",
+"Bánh cuốn":"Bánh cuốn (rice rolls)","Xôi":"Sticky rice","Cơm":"Rice dishes","Chả cá":"Chả cá (turmeric fish)","Vịt / ngan":"Duck","Lẩu":"Hotpot","Nem nướng":"Grilled pork rolls","Nhà hàng Việt":"Vietnamese restaurant",
+"Bánh xèo":"Bánh xèo (crispy pancake)","Nướng":"Grill","Khác":"Other","Bánh mì":"Bánh mì","Nộm":"Nộm (salad)","Súp":"Soup","Gà chiên":"Fried chicken","Cánh gà":"Chicken wings","Sứa":"Jellyfish",
+"Quán cà phê":"Café","Chè & bánh ngọt":"Chè & desserts","Nhà hàng chay":"Vegetarian restaurant","Chay vỉa hè":"Street vegetarian","Bia hơi":"Bia hơi (fresh beer)","Lòng & nội tạng":"Offal","Chả rươi / sứa":"Sand worm cakes / jellyfish",
+"Lươn":"Eel","Chim nướng":"Grilled birds","Thắng cố":"Thắng cố (horse stew)","Bảo tàng":"Museum","Đền / chùa":"Temple / pagoda","Di tích":"Historic site","Công viên":"Park","Biểu diễn":"Show","Tự tạo":"Custom",
+"Đồng ý":"OK","Thay lịch trình":"Replace itinerary","Ghi đè":"Overwrite","Xóa tour":"Delete tour","Vẫn lưu":"Save anyway",
+"Đây là các quán gần điểm cuối. Bật “Chèn vào lịch trình” để đi tiếp.":"These are places near the last stop. Turn on “Insert into itinerary” to keep going.",
+"Kết thúc tour? Dấu tích trong check list sẽ được xoá, lịch trình vẫn giữ nguyên để dùng lại.":"End the tour? Checklist ticks will be cleared; the itinerary stays for next time.",
+"Đã kết thúc tour. Cảm ơn và hẹn gặp lại!":"Tour ended. Thanks and see you again!","Đã lưu tour.":"Tour saved.","Đã xóa tour.":"Tour deleted.","Đã nạp tour mẫu.":"Template tour loaded.",
+"Bạn chỉ có quyền xem dữ liệu này.":"You can only view this data.","Bạn chỉ có quyền xem.":"View only.","Bạn chỉ có quyền xem, không nhập được dữ liệu.":"View only: you can't import data.","Bạn chỉ có quyền xem, không tạo được địa điểm.":"View only: you can't add places.",
+"Chưa kết nối cơ sở dữ liệu.":"Not connected to the database.","Chưa lưu được thay đổi, thử lại sau.":"Couldn't save, try again later.","Chưa lưu được vào tài khoản của bạn. Hãy đăng nhập lại.":"Couldn't save to your account. Please sign in again.",
+"Chưa tải được bản đồ ngoài khu trung tâm.":"Couldn't load the map outside the centre.","Chạm vào bản đồ ở chỗ quán.":"Tap the map where the place is.","Chạm vào bản đồ ở đúng chỗ quán.":"Tap the map exactly where the place is.",
+"Cơ sở dữ liệu đã đầy, hãy xóa bớt địa điểm.":"The database is full; remove some places.","Không có gì thay đổi.":"Nothing changed.","Lịch trình chưa có điểm nào.":"The itinerary has no stops.","Lịch trình đang trống. Soạn ở tab Lên kế hoạch trước.":"The itinerary is empty. Build one in Plan first.",
+"Thiết bị không lấy được vị trí. Hãy chọn trên bản đồ.":"This device can't get your location. Pick it on the map.","Tên không được để trống.":"Name can't be empty.","Đang lấy vị trí…":"Getting location…","Đang lấy vị trí… Trình duyệt có thể hỏi bạn có cho phép không.":"Getting location… your browser may ask for permission.",
+"Đã bỏ qua điểm này.":"Stop skipped.","Đã chuyển danh mục.":"Category changed.","Đã cập nhật thứ hạng.":"Ranking updated.","Đã dừng theo dõi vị trí.":"Stopped tracking location.","Đã hiện vị trí của bạn trên bản đồ (chấm xanh).":"Your location is shown on the map (green dot).",
+"Đã lấy vị trí. Gợi ý sẽ tự cập nhật khi bạn di chuyển.":"Location found. Suggestions update as you move.","Đã quay lại lịch trình trước đó.":"Restored the previous itinerary.","Đã xóa danh mục.":"Category deleted.","Đã đổi danh mục.":"Category updated.",
+"Đã đổi thứ tự lịch trình.":"Itinerary reordered.","Đăng nhập để lưu tour của riêng bạn.":"Sign in to save your own tours.","Thứ tự hiện tại đã gần ngắn nhất.":"The current order is already close to shortest.","Đã lưu ghi chú.":"Note saved.","Đã xóa ghi chú.":"Note deleted.",
+"Thêm điểm cho tour mới, xong bấm “Lưu thành tour”.":"Add stops for the new tour, then tap “Save as tour”.","Đã mở lịch trình trống (bấm Hoàn tác nếu muốn lấy lại lịch trình cũ). Thêm điểm rồi bấm “Lưu thành tour”.":"Started an empty itinerary (tap Undo to get the old one back). Add stops, then tap “Save as tour”.",
+"Đã tạo bản sao trong Tùy chỉnh. Đổi tên, giờ ở đây; muốn đổi điểm thì bấm “Dùng tour này”, sửa rồi “Lưu lịch trình hiện tại vào đây”.":"Copy created in Custom. Rename it or change times here; to change stops tap “Use this tour”, edit, then “Save current itinerary here”.",
+"Cơ sở dữ liệu đang trống.":"The database is empty.","Không mở được cơ sở dữ liệu ở đây. Hãy mở trang này trên claude.ai khi đã đăng nhập.":"Can't open the database here. Open this page on claude.ai while signed in.",
+"Chưa kết nối được cơ sở dữ liệu. Trang sẽ tự cập nhật khi kết nối lại.":"Not connected to the database yet. The page will update when it reconnects.","Không hiển thị được bản đồ.":"Couldn't show the map.","Không tải được thư viện bản đồ.":"Couldn't load the map library.",
+"Không hợp chế độ ăn hoặc danh mục đang ẩn":"Doesn't fit the diet, or the category is hidden","Dặn quán món không thịt lợn":"Ask the place for no pork","Điểm này đang bị ẩn hoặc không hợp chế độ ăn hiện tại.":"This place is hidden or doesn't fit the current diet.",
+"Không có địa điểm phù hợp.":"No matching places.","Không còn món nào cùng danh mục.":"No more dishes in this category.","Chưa có địa chỉ · tọa độ":"No address · coordinates",
+"Ẩn các điểm được đánh dấu “chủ yếu thịt lợn”. Điểm “có thể có” vẫn hiện, kèm lời nhắc dặn quán.":"Hides places marked “mostly pork”. Places marked “maybe” still show, with a reminder to ask.",
+"Chỉ hiện các điểm được đánh dấu chay hoặc không có thịt.":"Shows only places marked vegetarian or meat-free.","Đồ ăn đường phố Hà Nội hầu như không có chứng nhận halal. Chỉ hiện các điểm được đánh dấu chay hoặc không có thịt, và không có cồn.":"Hanoi street food is almost never halal-certified. Shows only places marked vegetarian or meat-free, with no alcohol.",
+"Bạn chưa cho phép truy cập vị trí. Bật lại trong cài đặt trình duyệt":"You haven't allowed location access. Turn it on in your browser settings","Lấy vị trí quá lâu. Thử lại ở chỗ thoáng hơn, hoặc chạm vào bản đồ.":"Getting your location took too long. Try somewhere more open, or tap the map.",
+"Không xác định được vị trí. Chọn điểm trong lịch trình hoặc chạm vào bản đồ.":"Couldn't determine your location. Choose a stop or tap the map.","Khung xem này không cho trang lấy vị trí. Mở trang ở cửa sổ riêng rồi thử lại, hoặc chạm vào bản đồ để đánh dấu chỗ bạn đứng.":"This view doesn't let the page get your location. Open the page in its own window and try again, or tap the map to mark where you are.",
+"Gợi ý đã loại các điểm đã đến và hạn chế lặp loại món vừa ăn.":"Suggestions skip places you've visited and avoid repeating the dish you just had.","Chưa tìm thấy gợi ý phù hợp đang mở.":"No suitable open suggestions yet.",
+"Không có điểm mới: mọi địa điểm trong file đều đã có hoặc bị bỏ qua.":"No new places: everything in the file is already saved or skipped.","Không tìm thấy địa điểm nào trong file.":"No places found in the file.",
+"Lấy vị trí":"Get location","Điểm vừa xong":"Just finished","Đang tải dữ liệu…":"Loading data…","Đang tải địa điểm…":"Loading places…","Đang tải danh mục…":"Loading categories…",
+"Kéo để đổi hạng":"Drag to change rank","bạn":"you","Gửi lên Telegram":"Send to Telegram","Tiến độ":"Progress","Tiến độ tour":"Tour progress","điểm":"stops","Độ no":"Fullness","Khá no":"Pretty full","Vừa bụng":"Comfortably full","Còn đói":"Still hungry","Nên chọn món nhẹ.":"Go for lighter bites.","Gợi ý đã bỏ qua các điểm đã đến và món vừa ăn.":"Suggestions skip stops you’ve visited and dishes you just had.","Nên chọn món nhẹ. Gợi ý đã bỏ qua các điểm đã đến và món vừa ăn.":"Go for lighter bites. Suggestions skip stops you’ve visited and dishes you just had.","không hợp chế độ ăn":"doesn't fit the diet","Không còn quán nào hợp chế độ ăn.":"No more places that fit the diet.","Vẫn hiện":"Show anyway","Ẩn lại":"Hide again","Đang hiện cả quán không hợp chế độ ăn.":"Also showing places that don't fit the diet.","Cùng loại":"Same type","Cùng bữa":"Same meal","https://maps.google.com/…@21.03,105.85… hoặc 21.034, 105.850":"https://maps.google.com/…@21.03,105.85… or 21.034, 105.850","chèn vào":"inserted","người khác":"someone else"," · nhập từ file":" · imported from file","nhập từ file":"imported from file","Chưa phân loại ":"Uncategorized ","Món":"Dish","Giá":"Price","Nguồn":"Source","Ghi chú":"Notes",
+"Quãng đường tính theo đường đi bộ thật trong nội đô; ngoài nội đô là ước lượng. Giá có dấu ~ là ước tính: sửa giá chung ở tab Dữ liệu, hoặc sửa riêng ngay trong lịch trình. Tiền xe tính cho cả nhóm theo bảng giá Hà Nội của Grab (GrabBike mở cửa 13.255đ cho 2 km đầu, rồi 4.222đ/km; GrabCar 28.473đ rồi 9.818đ/km, cộng phí theo phút và phí nền tảng) và Xanh SM Car (30.500đ rồi 14.700đ/km); chưa gồm phụ phí giờ cao điểm, ban đêm, trời mưa.":"Distances follow real walking streets in the inner city; outside it they're estimates. Prices marked ~ are estimates: change them in Data, or per stop in the itinerary. Rides are for the whole group at Grab's Hanoi rates (GrabBike 13,255đ for the first 2 km, then 4,222đ/km; GrabCar 28,473đ then 9,818đ/km, plus per-minute and platform fees) and Xanh SM Car (30,500đ then 14,700đ/km); excludes rush-hour, night and rain surcharges.",
+"Cơ sở dữ liệu Firestore đang trống.":"The Firestore database is empty.","Nạp dữ liệu mẫu":"Load sample data","Để sau":"Later","Đang nạp…":"Loading…"
+};
+const TPL={
+"{n}":"{n}",
+"GrabBike (mỗi người {n} xe)":"GrabBike (one bike each)","Cả nhóm {n} người":"Whole group of {n}","đi bộ {n} phút":"{n} min walk","đi xe ~{n} phút":"~{n} min ride","dừng {n} phút":"stay {n} min","{n}/người":"{n}/person",
+"{n} phút":"{n} min","+{n} phút":"+{n} min","chèn vào: +{n} phút":"inserted: +{n} min","{n} điểm":"{n} stops","{n} điểm · {n} · {n}/người":"{n} stops · {n} · {n}/person","từ {n}":"from {n}",
+"Đi bộ {n} m · {n} phút":"Walk {n} m · {n} min","Đi bộ {n} km · {n} phút":"Walk {n} km · {n} min","Nên đi xe {n} km · ~{n} phút · {n} ({n} GrabBike)":"Take a ride {n} km · ~{n} min · {n} ({n} GrabBike)",
+"Đi bộ {n} km · kết thúc {n}":"Walk {n} km · ends {n}","Đi bộ {n} m · kết thúc {n}":"Walk {n} m · ends {n}","{n} điểm · bắt đầu {n}":"{n} stops · starts {n}","bắt đầu {n}":"starts {n}","kết thúc {n}":"ends {n}",
+"cách {n} m":"{n} m away","cách {n} km":"{n} km away","Đã đi {n}/{n} điểm":"Visited {n}/{n} stops","· còn khoảng {n} (chưa tính di chuyển)":"· about {n} left (excluding travel)","còn khoảng {n} (chưa tính di chuyển)":"about {n} left (excluding travel)",
+"Tất cả ({n})":"All ({n})","{n} đã chọn":"{n} selected","Xem thêm ({n} điểm nữa)":"Show more ({n} more)","Vé {n}":"Ticket {n}","đi bộ {n} km":"walk {n} km","đi bộ {n} m":"walk {n} m",
+", cách {n} m (đi bộ {n} phút).":", {n} m away ({n} min walk).",", cách {n} km (đi bộ {n} phút).":", {n} km away ({n} min walk).",
+"Đã mở tour “{q}”.":"Opened tour “{q}”.","Đổi “{q}” (gần nhất xếp trên cùng)":"Swap “{q}” (nearest first)","Đã lưu thông tin “{q}”.":"Saved info for “{q}”.",
+"Đã lưu “{q}” và thêm vào cuối lịch trình.":"Saved “{q}” and added it to the end of the itinerary.","Đã lưu “{q}” vào cơ sở dữ liệu.":"Saved “{q}” to the database.","Đã lưu vào “{q}”.":"Saved into “{q}”.",
+"Thay lịch trình hiện tại bằng tour “{q}”?":"Replace the current itinerary with “{q}”?","Ghi đè các điểm hiện có của “{q}” bằng lịch trình hiện tại?":"Overwrite the stops of “{q}” with the current itinerary?",
+"Xóa tour “{q}”? Không hoàn tác được.":"Delete “{q}”? This can't be undone.","Xóa tour “{q}” khỏi thư viện mẫu (mọi người sẽ không thấy nữa)? Không hoàn tác được.":"Delete “{q}” from the template library (no one will see it)? This can't be undone.",
+"“{q}” có vẻ đã có trong cơ sở dữ liệu. Vẫn lưu thành địa điểm mới?":"“{q}” seems to be in the database already. Save as a new place anyway?","Có thể đã có trong cơ sở dữ liệu: “{q}”.":"May already be in the database: “{q}”.",
+"Chưa có lịch trình. Quay lại tab “{q}” để thêm điểm.":"No itinerary yet. Go back to “Plan” to add stops.","Nút “{q}”":"Button “{q}”",
+"Đã thêm {n} điểm mới từ file.":"Added {n} new places from the file.","Đã sắp lại, ngắn hơn {n} m. Kiểm tra lại thứ tự món.":"Reordered, {n} m shorter. Check the dish order.","Đã sắp lại, ngắn hơn {n} km. Kiểm tra lại thứ tự món.":"Reordered, {n} km shorter. Check the dish order.",
+"{n} mới":"{n} new","{n} trùng":"{n} duplicates","{n} ngoài Hà Nội":"{n} outside Hanoi","{n} thiếu dữ liệu":"{n} incomplete","Thêm {n} điểm mới":"Add {n} new places",
+"Đang thêm {n}/{n}…":"Adding {n}/{n}…","Đã thêm {n} điểm mới.":"Added {n} new places.","Bỏ qua {n} địa điểm":"Skip {n} places","{n} điểm · đi bộ {n} km · {n}/người":"{n} stops · walked {n} km · {n}/person","{n} điểm · đi bộ {n} m · {n}/người":"{n} stops · walked {n} m · {n}/person",
+"{n} địa điểm":"{n} places",
+};
+const RULES=[
+[/^Kéo để đổi thứ tự: (.+) \(hoặc dùng phím mũi tên lên, xuống\)$/,"Drag to reorder: $1 (or use the up/down arrow keys)"],
+[/^Kéo để đổi hạng: (.+) \(hoặc phím mũi tên lên, xuống\)$/,"Drag to change rank: $1 (or use the up/down arrow keys)"],
+[/^Thêm ghi chú về (.+)$/,"Add a note about $1"],[/^Sửa ghi chú về (.+)$/,"Edit the note about $1"],[/^Ghi chú về (.+)$/,"Note about $1"],
+[/^Đã xong (.+)$/,"Done: $1"],[/^Bỏ (.+) khỏi bảng xếp hạng$/,"Remove $1 from ranking"],[/^Thêm (.+) vào lịch trình$/,"Add $1 to itinerary"],
+[/^Đã thêm (.+)\.$/,"Added $1."],[/^Đã thay (.+) bằng (.+)\.$/,"Replaced $1 with $2."],[/^Đã đổi (.+) sang (.+)\.$/,"Swapped $1 for $2."],[/^Gần (.+)$/,"Near $1"],
+[/^Còn sức\? Gợi ý điểm tiếp theo gần (.+):$/,"Still hungry? Next-stop ideas near $1:"],[/^Đã thêm “(.+)” vào hạng (\d+)\.$/,"Added “$1” at rank $2."],
+[/^Danh mục cho (.+)$/,"Category for $1"],[/^Có (\d+) quán cùng loại đang bị ẩn vì chế độ ăn “(.+)” \(món có thịt hoặc thịt lợn\)\.$/,"$1 similar places are hidden by the “$2” diet (they serve meat or pork)."],[/^Thu gọn khung (.+)$/,"Collapse the $1 panel"],[/^Mở khung (.+)$/,"Expand the $1 panel"],[/^Màu (.+)$/,"Colour $1"],[/^Đang ở: (.+)$/,"At: $1"],[/^Đã lưu “(.+)” vào Thư viện \((.+)\)\.$/,"Saved “$1” to the Library ($2)."],[/^Sửa lần cuối (.+?)( bởi bạn)?$/,"Last edited $1"],[/^Thêm bởi (bạn|người khác|\?)(.*)$/,"Added by $1$2"],[/^Chưa có quán nào trong bảng xếp hạng “(.+)”\.(.*)$/,"No places in the “$1” ranking yet.$2"],[/^Tìm quán trong (.+)…$/,"Search places in $1…"]
+];
+const SEPS=[" · "," › ",": "];
+const norm=t=>{const q=[],n=[],x=[];let s=t.replace(/“([^”]*)”/g,(m,a)=>{q.push(a);return "“{q}”";});
+  s=s.replace(/~?\+?\d[\d.,:]*(?:k|h\d+|đ)?(?:–\d[\d.,]*k?)?/g,m=>{n.push(m);return "{n}";});return {s,q,n,x};};
+const fill=(tpl,o)=>{let qi=0,ni=0;return tpl.replace(/\{q\}|\{n\}/g,m=>m==="{q}"?tr(o.q[qi++]??""):(o.n[ni++]??""));};
+const cache=new Map();
+function tr(t){
+  if(!t||(!/[À-ỹđĐ]/.test(t)&&!EX[t.trim()]))return t;
+  {const N=window.LontonNames,k=t.trim().replace(/^\d+\.\s*/,"");if(N&&N.has(k))return t;}
+  if(cache.has(t))return cache.get(t);
+  let r=core(t);cache.set(t,r);return r;
+}
+function core(t){
+  const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/);const pre=m[1],c=m[2],post=m[3];
+  if(EX[c])return pre+EX[c]+post;
+  for(const [re,rep] of RULES)if(re.test(c))return pre+c.replace(re,(...a)=>rep.replace(/\$(\d)/g,(z,i)=>tr(a[+i])))+post;
+  const o=norm(c);
+  if(TPL[o.s])return pre+fill(TPL[o.s],o)+post;
+  {const e=c.match(/^([·›,\s]+)?([\s\S]*?)([\s·›,]+)?$/);if(e&&(e[1]||e[3])&&e[2]){const inner=tr(e[2]);return pre+(e[1]||"")+inner+(e[3]||"")+post;}}
+  for(const sep of SEPS){if(c.includes(sep)){const parts=c.split(sep),out=parts.map(tr);if(out.some((x,i)=>x!==parts[i]))return pre+out.join(sep)+post;}}
+  const par=c.match(/^(.+?) \((.+)\)$/);if(par){const a=tr(par[1]),b=tr(par[2]);if(a!==par[1]||b!==par[2])return pre+a+" ("+b+")"+post;}
+  const sym=c.match(/^([^\p{L}~+]+)(.+?)([^\p{L})”]*)$/u);
+  if(sym&&(sym[1]||sym[3])){const inner=tr(sym[2]);if(inner!==sym[2])return pre+sym[1]+inner+sym[3]+post;}
+  return t;
+}
+/* các phần là dữ liệu (tên quán, tên tour, mô tả): giữ nguyên */
+const SKIP=".rname,.tname,.tdesc,.leaflet-marker-pane,.leaflet-tile-pane,script,style,[data-noi18n]";
+let LANG="vi";try{LANG=localStorage.getItem("lonton-lang")||((navigator.language||"vi").toLowerCase().startsWith("vi")?"vi":"en");}catch(e){}
+const ORIG=new WeakMap(),ATTR=["aria-label","title","placeholder"];
+function doText(n){
+  const p=n.parentElement;if(!p||p.closest(SKIP))return;
+  let o=ORIG.get(n);const v=n.nodeValue;
+  if(!o||(v!==o.vi&&v!==o.en)){o={vi:v,en:null};ORIG.set(n,o);}
+  if(LANG==="en"){if(o.en==null)o.en=tr(o.vi);if(v!==o.en)n.nodeValue=o.en;}else if(v!==o.vi)n.nodeValue=o.vi;
+}
+function doAttrs(el){
+  if(el.closest(SKIP))return;
+  for(const a of ATTR){if(!el.hasAttribute(a))continue;const k="i18n"+a,v=el.getAttribute(a);let o=el[k];
+    if(!o||(v!==o.vi&&v!==o.en)){o={vi:v,en:null};el[k]=o;}
+    if(LANG==="en"){if(o.en==null)o.en=tr(o.vi);if(v!==o.en)el.setAttribute(a,o.en);}else if(v!==o.vi)el.setAttribute(a,o.vi);}
+}
+function walk(root){
+  if(root.nodeType===3){doText(root);return;}
+  if(root.nodeType!==1)return;
+  if(root.matches&&root.matches(SKIP))return;
+  doAttrs(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:x=>x.nodeType===1&&x.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let x;while(x=w.nextNode()){if(x.nodeType===3)doText(x);else doAttrs(x);}
+}
+const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")doText(m.target);else if(m.type==="attributes")doAttrs(m.target);else m.addedNodes.forEach(walk);}});
+function apply(){document.documentElement.lang=LANG;walk(document.body);const t=document.querySelector("title");if(t)t.textContent=LANG==="en"?"LontonHanoi: Walk & eat Hanoi":"LontonHanoi";
+  document.querySelectorAll(".langsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));}
+function setLang(l){LANG=l;try{localStorage.setItem("lonton-lang",l);}catch(e){}apply();try{window.dispatchEvent(new Event("lonton-lang"));}catch(e){}}
+function mountSwitch(){
+  const mk=()=>{const d=document.createElement("div");d.className="langsw";d.setAttribute("role","group");d.setAttribute("aria-label","Language / Ngôn ngữ");d.setAttribute("data-noi18n","");
+    d.innerHTML='<button type="button" data-lang="vi">VI</button><button type="button" data-lang="en">EN</button>';
+    d.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)setLang(b.dataset.lang);});return d;};
+  const sb=document.querySelector(".top .sbhead");if(sb)sb.appendChild(mk());
+  const bb=document.querySelector(".brandbar");if(bb)bb.appendChild(mk());
+  const st=document.createElement("style");st.textContent=".langsw{display:inline-flex;margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff;flex:0 0 auto}.langsw button{border:0;background:none;border-radius:999px;padding:4px 9px;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;min-height:28px}.langsw button[aria-pressed=true]{background:var(--ink);color:#fff}.brandbar .langsw{margin-left:auto;flex-direction:row!important}.langsw{flex-direction:row}@media (max-width:980px){.brandbar{padding-right:76px!important;gap:8px!important}.brandbar img{width:42px!important}.brandbar .bname{font-size:19px!important}.brandbar .btag{font-size:11.5px!important}.langsw button{padding:4px 7px}}.brandbar .lauth+.langsw,.brandbar .langsw+.lauth{margin-left:8px}";
+  document.head.appendChild(st);
+}
+window.LontonI18n={tr,setLang,get lang(){return LANG;}};
+function start(){mountSwitch();apply();mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+
 </script>
 </body>
 </html>

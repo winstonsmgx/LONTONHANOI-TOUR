@@ -1567,36 +1567,51 @@ const ROAD=(function(){
   const G0=105.28,G1=20.55,SC=1e5,COS=Math.cos(21.03*Math.PI/180),MPU=1.1132;
   const sets=[];let dirty=true,listeners=[];
   const nameGrid=new Map(),lineGrid=new Map(),NCELL=0.001,LCELL=0.01;
-  function add(R,routable,tag){
+  /* chạy việc nặng thành từng lát ngắn để màn hình không bị đứng */
+  const runSync=it=>{let r;do{r=it.next();}while(!r.done);return r.value;};
+  async function runSliced(it){for(;;){const t=performance.now();let r;do{r=it.next();}while(!r.done&&performance.now()-t<8);if(r.done)return r.value;await new Promise(f=>setTimeout(f,0));}}
+  let namesTodo=[];
+  function*nameStep(){let k=0;while(namesTodo.length){const line=namesTodo.pop(),ll=line[1];
+    for(const p of ll){const nk=Math.floor(p[0]/NCELL)+":"+Math.floor(p[1]/NCELL);let b=nameGrid.get(nk);if(!b){b=[];nameGrid.set(nk,b);}b.push(p[0],p[1],line);}if(++k%64===0)yield;}}
+  function*addStep(R,routable,tag){
+    let cnt=0;
     const ox=Math.round((R.o[0]-G0)*SC),oy=Math.round((R.o[1]-G1)*SC),raw=[],lines=[],water=[],v2=R.v===2,names=R.names||[];
-    for(const l of R.l){const st=v2?2:1,nm=v2&&l[1]>=0?names[l[1]]:"";let x=l[st]+ox,y=l[st+1]+oy;const pts=[x,y],ll=[[G1+y/SC,G0+x/SC]];
+    for(const l of R.l){if(++cnt%128===0)yield;const st=v2?2:1,nm=v2&&l[1]>=0?names[l[1]]:"";let x=l[st]+ox,y=l[st+1]+oy;const pts=[x,y],ll=[[G1+y/SC,G0+x/SC]];
       for(let i=st+2;i<l.length;i+=2){x+=l[i];y+=l[i+1];pts.push(x,y);ll.push([G1+y/SC,G0+x/SC]);}
       raw.push(pts);const line=[l[0],ll,nm];lines.push(line);
-      if(nm){const k=Math.floor(ll[0][0]/LCELL)+":"+Math.floor(ll[0][1]/LCELL);let a=lineGrid.get(k);if(!a){a=[];lineGrid.set(k,a);}a.push(line);
-        for(const p of ll){const nk=Math.floor(p[0]/NCELL)+":"+Math.floor(p[1]/NCELL);let b=nameGrid.get(nk);if(!b){b=[];nameGrid.set(nk,b);}b.push(p[0],p[1],line);}}}
-    for(const w of (R.w||[])){const rings=w[2].map(r=>{let x=r[0]+ox,y=r[1]+oy;const o=[[G1+y/SC,G0+x/SC]];for(let i=2;i<r.length;i+=2){x+=r[i];y+=r[i+1];o.push([G1+y/SC,G0+x/SC]);}return o;});
+      if(nm){const k=Math.floor(ll[0][0]/LCELL)+":"+Math.floor(ll[0][1]/LCELL);let a=lineGrid.get(k);if(!a){a=[];lineGrid.set(k,a);}a.push(line);namesTodo.push(line);}}
+    for(const w of (R.w||[])){if(++cnt%32===0)yield;const rings=w[2].map(r=>{let x=r[0]+ox,y=r[1]+oy;const o=[[G1+y/SC,G0+x/SC]];for(let i=2;i<r.length;i+=2){x+=r[i];y+=r[i+1];o.push([G1+y/SC,G0+x/SC]);}return o;});
       let la=0,ln=0;rings[0].forEach(p=>{la+=p[0];ln+=p[1];});water.push({name:w[0]>=0?names[w[0]]:"",area:w[1],rings,c:[la/rings[0].length,ln/rings[0].length]});}
-    sets.push({tag,routable,raw,lines,water});if(routable){dirty=true;cache.clear();}
+    sets.push({tag,routable,raw,lines,water});
+  }
+  function add(R,routable,tag){runSync(addStep(R,routable,tag));if(routable){dirty=true;cache.clear();}listeners.forEach(f=>f(tag));}
+  /* tệp lớn: đọc và dựng mạng đường mới ở nền, vẫn dùng mạng cũ cho tới khi xong */
+  async function addAsync(R,routable,tag){
+    await runSliced(addStep(R,routable,tag));await runSliced(nameStep());
+    if(routable){const n=await runSliced(buildStep());use(n);cache.clear();}
     listeners.forEach(f=>f(tag));
   }
   let xs,ys,deg,tgt,wt,comp,best,grid,N=0,g,prv,seen,gen=0;
   const CELL=100;
-  function build(){
+  function use(o){({xs,ys,deg,tgt,wt,comp,best,grid,N}=o);g=new Float64Array(N);prv=new Int32Array(N);seen=new Int32Array(N);gen=0;dirty=false;}
+  function build(){use(runSync(buildStep()));}
+  function*buildStep(){
+    let xs,ys,deg,tgt,wt,comp,best,grid,N,q=0;const tick=()=>(++q&2047)===0;
     const key=new Map();const X=[],Y=[],eu=[],ev=[];
     const nid=(x,y)=>{const k=x*100000+y;let i=key.get(k);if(i===undefined){i=X.length;key.set(k,i);X.push(x);Y.push(y);}return i;};
-    for(const s of sets){if(!s.routable)continue;for(const p of s.raw){let prev=nid(p[0],p[1]);for(let i=2;i<p.length;i+=2){const n=nid(p[i],p[i+1]);if(n!==prev){eu.push(prev);ev.push(n);}prev=n;}}}
+    for(const s of sets){if(!s.routable)continue;for(const p of s.raw){if((++q&127)===0)yield;let prev=nid(p[0],p[1]);for(let i=2;i<p.length;i+=2){const n=nid(p[i],p[i+1]);if(n!==prev){eu.push(prev);ev.push(n);}prev=n;}}}
     N=X.length;xs=Int32Array.from(X);ys=Int32Array.from(Y);deg=new Int32Array(N+1);
     for(let i=0;i<eu.length;i++){deg[eu[i]+1]++;deg[ev[i]+1]++;}
     for(let i=0;i<N;i++)deg[i+1]+=deg[i];
     const fill=deg.slice(0,N);tgt=new Int32Array(eu.length*2);wt=new Float32Array(eu.length*2);
-    for(let i=0;i<eu.length;i++){const a=eu[i],b=ev[i],w=Math.hypot((xs[a]-xs[b])*COS,ys[a]-ys[b])*MPU;tgt[fill[a]]=b;wt[fill[a]++]=w;tgt[fill[b]]=a;wt[fill[b]++]=w;}
+    yield;for(let i=0;i<eu.length;i++){if(tick())yield;const a=eu[i],b=ev[i],w=Math.hypot((xs[a]-xs[b])*COS,ys[a]-ys[b])*MPU;tgt[fill[a]]=b;wt[fill[a]++]=w;tgt[fill[b]]=a;wt[fill[b]++]=w;}
     comp=new Int32Array(N).fill(-1);best=-1;let bs=0,c=0;const st=[];
     for(let s=0;s<N;s++){if(comp[s]!==-1)continue;comp[s]=c;st.push(s);let n=0;
-      while(st.length){const u=st.pop();n++;for(let j=deg[u];j<deg[u+1];j++){const v=tgt[j];if(comp[v]===-1){comp[v]=c;st.push(v);}}}
+      while(st.length){if(tick())yield;const u=st.pop();n++;for(let j=deg[u];j<deg[u+1];j++){const v=tgt[j];if(comp[v]===-1){comp[v]=c;st.push(v);}}}
       if(n>bs){bs=n;best=c;}c++;}
     grid=new Map();
-    for(let i=0;i<N;i++){if(comp[i]!==best)continue;const k=Math.floor(xs[i]/CELL)*10000+Math.floor(ys[i]/CELL);let a=grid.get(k);if(!a){a=[];grid.set(k,a);}a.push(i);}
-    g=new Float64Array(N);prv=new Int32Array(N);seen=new Int32Array(N);gen=0;dirty=false;
+    for(let i=0;i<N;i++){if(tick())yield;if(comp[i]!==best)continue;const k=Math.floor(xs[i]/CELL)*10000+Math.floor(ys[i]/CELL);let a=grid.get(k);if(!a){a=[];grid.set(k,a);}a.push(i);}
+    return{xs,ys,deg,tgt,wt,comp,best,grid,N};
   }
   function snap(lat,lng){
     const x=(lng-G0)*SC,y=(lat-G1)*SC,cx=Math.floor(x/CELL),cy=Math.floor(y/CELL);let bi=-1,bd=Infinity;
@@ -1629,6 +1644,7 @@ const ROAD=(function(){
   }
   try{add(JSON.parse(document.getElementById("roads").textContent),true,"core");}catch(e){}
   function nearestName(lat,lng,maxM){
+    if(namesTodo.length)runSync(nameStep());
     const ci=Math.floor(lat/NCELL),cj=Math.floor(lng/NCELL);let best=null,bd=Infinity;
     for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){const a=nameGrid.get(i+":"+j);if(!a)continue;
       for(let k=0;k<a.length;k+=3){const d=((a[k]-lat)*110574)**2+((a[k+1]-lng)*103900)**2;if(d<bd){bd=d;best=a[k+2];}}}
@@ -1637,16 +1653,20 @@ const ROAD=(function(){
   function linesIn(b){const out=[];const i0=Math.floor(b.getSouth()/LCELL)-1,i1=Math.floor(b.getNorth()/LCELL),j0=Math.floor(b.getWest()/LCELL)-1,j1=Math.floor(b.getEast()/LCELL);
     if((i1-i0)*(j1-j0)>400)return out;
     for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const a=lineGrid.get(i+":"+j);if(a)out.push(...a);}return out;}
-  return{sets,add,route,nearestName,linesIn,has:tag=>sets.some(s=>s.tag===tag),onAdd:f=>listeners.push(f)};
+  return{sets,add,addAsync,runSliced,route,nearestName,linesIn,has:tag=>sets.some(s=>s.tag===tag),onAdd:f=>listeners.push(f)};
 })();
 /* phần đường ngoài trung tâm (tệp đính kèm của trang) */
 const ROAD_FILES={A:{url:"roads/outer-major.json",routable:false},B:{url:"roads/urban.json",routable:true},C:{url:"roads/outer-minor.json",routable:false}};
 const URBAN=[20.93,21.14,105.72,105.95];
+/* vùng trung tâm đã nhúng sẵn trong trang: ở trong vùng này thì không cần tải tệp nội đô 4,7 MB */
+const CORE=[21.004,21.071,105.814,105.884];
+/* hẹp hơn một chút: sát mép, đường đi ngắn nhất có thể vòng ra ngoài vùng nhúng sẵn */
+const inCore=p=>p.lat>21.006&&p.lat<21.062&&p.lng>105.814&&p.lng<105.875;
 const roadLoading={};let roadFailNoted=false;
 function loadRoads(tag){
   if(!ROAD||ROAD.has(tag)||roadLoading[tag])return;roadLoading[tag]=true;
   fetch(ROAD_FILES[tag].url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
-    .then(R=>{ROAD.add(R,ROAD_FILES[tag].routable,tag);})
+    .then(R=>ROAD.addAsync(R,ROAD_FILES[tag].routable,tag))
     .catch(()=>{roadLoading[tag]=false;if(!roadFailNoted){roadFailNoted=true;toast("Chưa tải được bản đồ ngoài khu trung tâm.");}});
 }
 /* giá đi xe theo bảng giá Hà Nội: Grab (cập nhật 08/07/2026) và Xanh SM Car; chưa gồm phụ phí giờ cao điểm, ban đêm, mưa */
@@ -1978,7 +1998,7 @@ function renderBulk(){
 }
 /* ---------- map (Leaflet + OSM road data, no remote tiles) ---------- */
 let MAP=null,roadLayers=[],DYN=null,lastFitKey="",moved=false,POP=null,popOpenId=null;
-const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cssCache=new Map();const cssv=n=>{let v=cssCache.get(n);if(!v){v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();if(v)cssCache.set(n,v);}return v;};
 const LAKES=[["Hồ Gươm",21.0288,105.8523],["Hồ Trúc Bạch",21.0478,105.8393],["Hồ Tây",21.0575,105.8235],["Hồ Thiền Quang",21.0183,105.8433]];
 function initMap(){
   if(!window.L){$("map").innerHTML=`<p class="empty" style="padding:14px">Không tải được thư viện bản đồ.</p>`;return;}
@@ -2004,7 +2024,7 @@ function initMap(){
   MAP.on("zoomend",()=>{renderMarkersOnly();});
   MAP.on("move zoomend popupclose",()=>{try{popClear();}catch(e){}});
   MAP.on("moveend",()=>{roadVis(false);roadNeed();updateLabels();});
-  ROAD.onAdd(tag=>{drawRoads();updateLabels();if(ROAD_FILES[tag]&&ROAD_FILES[tag].routable)render();});
+  ROAD.onAdd(async tag=>{await drawRoadsSliced();updateLabels();if(ROAD_FILES[tag]&&ROAD_FILES[tag].routable)render();});
   setTimeout(roadNeed,300);
 }
 let ROADR=null,RG=null,WG=null,LBL=null,RTE=null,STP=null;
@@ -2067,21 +2087,29 @@ function updateLabels(){
     let deg=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
     L.marker(MAP.containerPointToLatLng(mid),{pane:"labels",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<span class="slab" style="transform:translate(-50%,-50%) rotate(${deg.toFixed(1)}deg)">${esc(nm)}</span>`})}).addTo(LBL);});
 }
-function drawRoads(){
-  if(!MAP||!ROAD)return;
-  if(RG)RG.forEach(gr=>MAP.removeLayer(gr));
-  if(WG)MAP.removeLayer(WG);WG=L.layerGroup();
-  {const wc=cssv("--water"),polys=[];ROAD.sets.forEach(s=>(s.water||[]).forEach(w=>polys.push(w.rings)));
-   for(let i=0;i<polys.length;i+=200)L.polygon(polys.slice(i,i+200),{stroke:false,fillColor:wc,fillOpacity:1,interactive:false,renderer:ROADR}).addTo(WG);
-   if(LAY.water)WG.addTo(MAP);}
+/* mỗi phần đường chỉ dựng lớp vẽ một lần; phần mới tải được thêm vào, không vẽ lại cả thành phố */
+const drawn=new Set();
+function*drawStep(s){
+  const wc=cssv("--water"),polys=(s.water||[]).map(w=>w.rings);
+  for(let i=0;i<polys.length;i+=200){L.polygon(polys.slice(i,i+200),{stroke:false,fillColor:wc,fillOpacity:1,interactive:false,renderer:ROADR}).addTo(WG);yield;}
   /* nhóm: [viền chính, viền nhỏ, lối bộ, nền nhỏ, nền chính] để thứ tự vẽ luôn đúng */
-  RG=[0,1,2,3,4].map(()=>L.layerGroup());RC=[[],[],[],[],[]];
   const st=[["--road-edge",6.5,0],["--road-edge",3.5,1],["--road-foot",1.2,2],["--road-minor",2.2,1],["--road-major",4.5,0]];
-  const CELLD=0.01,buckets=[new Map(),new Map(),new Map()];
-  ROAD.sets.forEach(s=>s.lines.forEach(([c,ll])=>{const k=Math.floor(ll[0][0]/CELLD)+":"+Math.floor(ll[0][1]/CELLD);let a=buckets[c].get(k);if(!a){a=[];buckets[c].set(k,a);}a.push(ll);}));
-  st.forEach(([col,w,c],gi)=>{const color=cssv(col);buckets[c].forEach(arr=>{
-    let s=90,n=-90,we=180,e=-180;arr.forEach(ll=>ll.forEach(p=>{if(p[0]<s)s=p[0];if(p[0]>n)n=p[0];if(p[1]<we)we=p[1];if(p[1]>e)e=p[1];}));
-    RC[gi].push({b:L.latLngBounds([s,we],[n,e]),layer:L.polyline(arr,{color,weight:w,dashArray:c===2?"3 3":null,interactive:false,renderer:ROADR,smoothFactor:1.5}),on:false});});});
+  const CELLD=0.01,buckets=[new Map(),new Map(),new Map()],out=[[],[],[],[],[]];let q=0;
+  for(const[c,ll]of s.lines){const k=Math.floor(ll[0][0]/CELLD)+":"+Math.floor(ll[0][1]/CELLD);let a=buckets[c].get(k);if(!a){a=[];buckets[c].set(k,a);}a.push(ll);if((++q&1023)===0)yield;}
+  for(let gi=0;gi<st.length;gi++){const[col,w,c]=st[gi],color=cssv(col);for(const arr of buckets[c].values()){
+    let s0=90,n=-90,we=180,e=-180;for(const ll of arr)for(const p of ll){if(p[0]<s0)s0=p[0];if(p[0]>n)n=p[0];if(p[1]<we)we=p[1];if(p[1]>e)e=p[1];}
+    out[gi].push({b:L.latLngBounds([s0,we],[n,e]),layer:L.polyline(arr,{color,weight:w,dashArray:c===2?"3 3":null,interactive:false,renderer:ROADR,smoothFactor:1.5})});yield;}}
+  out.forEach((a,gi)=>RC[gi].push(...a));
+}
+function drawInit(){if(RG)return;RG=[0,1,2,3,4].map(()=>L.layerGroup());RC=[[],[],[],[],[]];WG=L.layerGroup();if(LAY.water)WG.addTo(MAP);}
+function drawRoads(){
+  if(!MAP||!ROAD)return;drawInit();
+  ROAD.sets.forEach(s=>{if(drawn.has(s))return;drawn.add(s);const it=drawStep(s);while(!it.next().done);});
+  roadVis(true);
+}
+async function drawRoadsSliced(){
+  if(!MAP||!ROAD)return;drawInit();
+  for(const s of ROAD.sets.slice()){if(drawn.has(s))continue;drawn.add(s);await ROAD.runSliced(drawStep(s));}
   roadVis(true);
 }
 let RC=null,cullKey="";
@@ -2096,9 +2124,12 @@ function roadVis(force){
   if(LAY.roads)RG.forEach(gr=>gr.addTo(MAP));
 }
 function roadNeed(){
-  if(!MAP)return;const b=MAP.getBounds(),z=MAP.getZoom();
-  loadRoads("A");
-  if(z>=12.5)loadRoads("B");
+  if(!MAP)return;
+  const pts=routeItems().map(x=>P[x.id]);if(S.here)pts.push(S.here);if(S.sel&&P[S.sel])pts.push(P[S.sel]);
+  if(pts.some(p=>p&&!inCore(p)))loadRoads("B");
+  const el=MAP.getContainer();if(!el.getClientRects().length||el.clientHeight<40)return; /* bản đồ đang đóng */
+  const b=MAP.getBounds(),z=MAP.getZoom();
+  if(b.getSouth()<CORE[0]||b.getNorth()>CORE[1]||b.getWest()<CORE[2]||b.getEast()>CORE[3]){loadRoads("A");if(z>=12.5)loadRoads("B");}
   const outside=b.getSouth()<URBAN[0]||b.getNorth()>URBAN[1]||b.getWest()<URBAN[2]||b.getEast()>URBAN[3];
   if(outside&&z>=13)loadRoads("C");
 }
@@ -2150,7 +2181,7 @@ function renderMap(){
   $("legend").innerHTML=catList().filter(c=>!c.hidden||showAll).map(c=>`<span>${catIcon(c)} ${esc(c.name)}</span>`).join("");
   renderCard();
   if(!MAP||!DYN)return;
-  setTimeout(()=>MAP.invalidateSize(),0);
+  setTimeout(()=>{MAP.invalidateSize();roadNeed();},0);
   DYN.clearLayers();if(RTE)RTE.clearLayers();if(STP)STP.clearLayers();
   const items=routeItems(),dashed=S.tab==="lib";
   for(let i=1;i<items.length;i++){const a=P[items[i-1].id],b=P[items[i].id],lg=leg(a,b);

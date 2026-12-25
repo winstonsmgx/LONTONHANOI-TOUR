@@ -1,6 +1,10 @@
 // Offline test: fake KV + fake Telegram API.
 import worker from "../src/worker.js";
-const kv=new Map();const env={BOT_TOKEN:"T",WEBHOOK_SECRET:"sec",BOT_USERNAME:"LontonBot",LONTON:{get:async k=>kv.get(k)??null,put:async(k,v)=>kv.set(k,v),delete:async k=>kv.delete(k)}};
+import {Room} from "../src/worker.js";
+const env={BOT_TOKEN:"T",WEBHOOK_SECRET:"sec",BOT_USERNAME:"LontonBot"};
+const rooms=new Map();
+const storage=()=>{const m=new Map();return{m,get:async k=>structuredClone(m.get(k)),put:async(k,v)=>{m.set(k,structuredClone(v));},delete:async k=>m.delete(k),deleteAll:async()=>m.clear(),setAlarm:async()=>{}};};
+env.ROOM={idFromName:n=>n,get:n=>{if(!rooms.has(n)){const s=storage();rooms.set(n,{s,r:new Room({storage:s},env)});}const x=rooms.get(n);return{fetch:(u,i)=>x.r.fetch(new Request(u,i))};}};
 const calls=[];let mid=100;
 globalThis.fetch=async(url,init)=>{const m=url.split("/").pop(),b=JSON.parse(init.body);calls.push([m,b]);return new Response(JSON.stringify({ok:true,result:m==="setWebhook"?true:{message_id:++mid}}));};
 const req=(path,body,h={})=>worker.fetch(new Request("https://bot.example"+path,{method:body?"POST":"GET",headers:{"content-type":"application/json",...h},body:body?JSON.stringify(body):undefined}),env);
@@ -39,10 +43,16 @@ const st3=calls.find(c=>c[0]==="sendMessage");assert(st3&&st3[1].text.includes("
 calls.length=0;
 await hook({callback_query:{id:"q",data:"d:2",message:{chat:{id:1},message_id:1000}}});
 assert(calls.some(c=>c[0]==="sendMessage"&&c[1].text.includes("You finished")),"finish message");
-const pinEdit=calls.filter(c=>c[0]==="editMessageText").pop();assert(pinEdit[1].text.includes("Pretty full")||pinEdit[1].text.includes("Comfortably")||pinEdit[1].text.includes("full"),"fullness shown: "+pinEdit[1].text.split("\n")[3]);
+const pinEdit=calls.find(c=>c[0]==="editMessageText"&&c[1].text.includes("Fullness"));assert(pinEdit[1].text.includes("Pretty full")||pinEdit[1].text.includes("Comfortably")||pinEdit[1].text.includes("full"),"fullness shown: "+pinEdit[1].text.split("\n")[3]);
 calls.length=0;
 await hook({message:{chat:{id:1},text:"/list"}});assert(calls[0][1].reply_markup.inline_keyboard.length===4,"list keyboard");
 await hook({message:{chat:{id:2},text:"/start nope"}});assert(calls.pop()[1].text.includes("hết hạn"),"expired code");
-await hook({message:{chat:{id:1},text:"/end"}});assert(!kv.has("c:1"),"end clears state");
+await hook({message:{chat:{id:1},text:"/end"}});assert(!rooms.get("c:1").s.m.has("state"),"end clears state");
+// two people tap at the same moment, and Telegram re-sends an update
+r=await req("/api/push",snap);j=await r.json();await hook({update_id:10,message:{chat:{id:5},text:"/start "+j.code}});
+const cb=(id,data)=>hook({update_id:id,callback_query:{id:"q"+id,data,message:{chat:{id:5},message_id:1}}});
+await Promise.all([cb(11,"d:0"),cb(12,"s:1"),cb(13,"d:0")]);
+assert(JSON.stringify(rooms.get("c:5").s.m.get("state").mark)==="[1,2,0]","simultaneous taps all kept");
+calls.length=0;await cb(12,"s:1");assert(calls.length===0,"re-sent update ignored");
 r=await req("/setup?key=sec");assert((await r.text()).includes("Webhook set"),"setup");
 r=await req("/setup?key=x");assert(r.status===403,"setup protected");

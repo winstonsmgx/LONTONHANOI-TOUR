@@ -5,7 +5,7 @@
 // The bot then runs the tour in that chat: one card per stop with Done / Skip /
 // Directions buttons, a pinned progress message, and distance from a shared location.
 //
-// Bindings (wrangler.toml): KV namespace LONTON.  Secrets: BOT_TOKEN, WEBHOOK_SECRET.
+// Bindings (wrangler.toml): Durable Object ROOM (one per chat, one per pushed tour).  Secrets: BOT_TOKEN, WEBHOOK_SECRET.
 // Variable: BOT_USERNAME (without @).
 
 const PUSH_TTL = 2 * 24 * 3600;      // a pushed tour can be opened for 2 days
@@ -125,7 +125,7 @@ async function apiPush(req, env) {
   const snap = cleanSnapshot(o);
   if (!snap) return json({ error: "bad_tour" }, 400);
   const c = code();
-  await env.LONTON.put("p:" + c, JSON.stringify(snap), { expirationTtl: PUSH_TTL });
+  await room(env, "p:" + c).fetch("https://room/tour", { method: "PUT", body: JSON.stringify(snap) });
   const bot = env.BOT_USERNAME;
   return json({ code: c, chat: `https://t.me/${bot}?start=${c}`, group: `https://t.me/${bot}?startgroup=${c}` });
 }
@@ -167,7 +167,7 @@ try{
 /* ---------------- Telegram API ---------------- */
 
 async function tg(env, method, body) {
-  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+  const r = await fetch(`${env.TG_API || "https://api.telegram.org"}/bot${env.BOT_TOKEN}/${method}`, {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   });
   const j = await r.json().catch(() => ({}));
@@ -198,8 +198,43 @@ async function setup(url, env) {
 
 /* ---------------- chat state ---------------- */
 
-const getState = async (env, chat) => { const v = await env.LONTON.get("c:" + chat); return v ? JSON.parse(v) : null; };
-const putState = (env, chat, st) => env.LONTON.put("c:" + chat, JSON.stringify(st), { expirationTtl: CHAT_TTL });
+// Each chat is one Room, so its taps are handled strictly one after another and a
+// quick double tap or two people tapping in a group can't overwrite each other.
+// A pushed tour waits in its own Room until someone opens the link.
+const room = (env, name) => env.ROOM.get(env.ROOM.idFromName(name));
+
+export class Room {
+  constructor(ctx, env) { this.store = ctx.storage; this.env = { ...env, STORE: ctx.storage }; this.queue = Promise.resolve(); }
+
+  async fetch(req) {
+    if (req.method === "PUT") {
+      await this.store.put("tour", await req.json());
+      await this.store.setAlarm(Date.now() + PUSH_TTL * 1000);
+      return new Response("ok");
+    }
+    if (req.method === "GET") return Response.json((await this.store.get("tour")) || null);
+    const u = await req.json();
+    const run = this.queue.then(() => this.update(u));
+    this.queue = run.catch(e => console.error(e && e.stack || e));
+    await this.queue;
+    return new Response("ok");
+  }
+
+  async update(u) {
+    // Telegram re-sends an update when an answer was slow; do each one once.
+    const last = (await this.store.get("last")) || 0;
+    if (u.update_id && u.update_id <= last && last - u.update_id < 1000) return;
+    if (u.update_id && !(u.edited_message && u.edited_message.location)) await this.store.put("last", u.update_id);
+    if (u.callback_query) await onCallback(this.env, u.callback_query);
+    else if (u.message) await onMessage(this.env, u.message, false);
+    else if (u.edited_message) await onMessage(this.env, u.edited_message, true);
+  }
+
+  async alarm() { await this.store.deleteAll(); }
+}
+
+const getState = async env => (await env.STORE.get("state")) || null;
+const putState = async (env, chat, st) => { await env.STORE.put("state", st); await env.STORE.setAlarm(Date.now() + CHAT_TTL * 1000); };
 
 // mark: 0 = to do, 1 = done, 2 = skipped
 const nextIdx = st => st.mark.findIndex(m => !m);
@@ -264,9 +299,8 @@ async function goNext(env, chat, st) {
 async function webhook(req, env) {
   if (req.headers.get("x-telegram-bot-api-secret-token") !== env.WEBHOOK_SECRET) return new Response("Forbidden", { status: 403 });
   const u = await req.json();
-  if (u.callback_query) await onCallback(env, u.callback_query);
-  else if (u.message) await onMessage(env, u.message, false);
-  else if (u.edited_message) await onMessage(env, u.edited_message, true);
+  const m = u.message || u.edited_message || (u.callback_query && u.callback_query.message);
+  if (m && m.chat) await room(env, "c:" + m.chat.id).fetch("https://room/update", { method: "POST", body: JSON.stringify(u) });
   return new Response("ok");
 }
 
@@ -279,9 +313,8 @@ async function onMessage(env, msg, edited) {
 
   if (cmd === "/start") {
     if (!arg) return say(env, chat, L(st).welcome);
-    const raw = await env.LONTON.get("p:" + arg);
-    if (!raw) return say(env, chat, L(st).expired);
-    const tour = JSON.parse(raw);
+    const tour = /^[A-Za-z0-9]{10}$/.test(arg) ? await (await room(env, "p:" + arg).fetch("https://room/tour")).json() : null;
+    if (!tour) return say(env, chat, L(st).expired);
     st = { tour, lang: tour.lang, mark: tour.s.map(s => s.dn ? 1 : 0), cards: {}, pin: null, arrived: null, finished: false };
     await say(env, chat, L(st).loaded(esc(tour.t), tour.s.length, esc(tour.st || tour.s[0].tm || "")));
     const pm = await say(env, chat, progressText(st));
@@ -305,7 +338,7 @@ async function onMessage(env, msg, edited) {
   }
   if (cmd === "/list") return say(env, chat, L(st).listTitle, { reply_markup: listKb(st) });
   if (cmd === "/end") {
-    await env.LONTON.delete("c:" + chat);
+    await env.STORE.delete("state");
     if (st.pin) await tg(env, "unpinChatMessage", { chat_id: chat, message_id: st.pin });
     return say(env, chat, L(st).stopped);
   }
@@ -318,30 +351,26 @@ async function onCallback(env, q) {
   const [act, is] = String(q.data || "").split(":"), i = Number(is);
   const t = L(st), valid = Number.isInteger(i) && i >= 0 && i < st.tour.s.length;
 
+  const ack = tg(env, "answerCallbackQuery", { callback_query_id: q.id });   // stop the button spinning right away
   if ((act === "d" || act === "s") && valid) {
-    const already = st.mark[i];
+    if (st.mark[i]) return ack;                  // already handled (double tap or old card)
     st.mark[i] = act === "d" ? 1 : 2;
+    await putState(env, chat, st);               // keep the tick even if Telegram fails below
     const card = st.cards[i] || mid;
-    await tg(env, "editMessageText", { chat_id: chat, message_id: card, text: stopText(st, i) + "\n\n" + (act === "d" ? t.doneMark : t.skipMark), parse_mode: "HTML", disable_web_page_preview: true });
-    if (card !== mid) await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: mid, reply_markup: { inline_keyboard: [] } });
-    await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
-    await refreshPin(env, chat, st);
-    if (!already) await goNext(env, chat, st);
+    await Promise.all([ack, refreshPin(env, chat, st),
+      tg(env, "editMessageText", { chat_id: chat, message_id: card, text: stopText(st, i) + "\n\n" + (act === "d" ? t.doneMark : t.skipMark), parse_mode: "HTML", disable_web_page_preview: true }),
+      card !== mid && tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: mid, reply_markup: { inline_keyboard: [] } })]);
+    await goNext(env, chat, st);
   } else if (act === "t" && valid) {
     st.mark[i] = st.mark[i] ? 0 : 1;
     if (nextIdx(st) >= 0) st.finished = false;
-    await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: mid, reply_markup: listKb(st) });
-    await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
-    await refreshPin(env, chat, st);
+    await Promise.all([ack, refreshPin(env, chat, st), tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: mid, reply_markup: listKb(st) })]);
   } else if (act === "l") {
-    await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
-    await say(env, chat, t.listTitle, { reply_markup: listKb(st) });
+    return Promise.all([ack, say(env, chat, t.listTitle, { reply_markup: listKb(st) })]);
   } else if (act === "n") {
-    await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
+    await ack;
     await goNext(env, chat, st);
-  } else {
-    await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
-  }
+  } else return ack;
   return putState(env, chat, st);
 }
 

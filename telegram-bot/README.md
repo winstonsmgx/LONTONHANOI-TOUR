@@ -12,7 +12,7 @@ Trong tab **Đang đi** của LontonHanoi có nút **Gửi lên Telegram**. Bấ
 Tour gửi lên được giữ 2 ngày để mở. Tour đang chạy trong một chat được giữ 7 ngày kể từ lần bấm cuối.
 Đây là chiều app → Telegram: đánh dấu trong Telegram không tự đổi lại trong app.
 
-## Cài đặt (khoảng 15 phút, miễn phí)
+## Cài đặt (khoảng 10 phút, miễn phí)
 
 Bot chạy trên **Cloudflare Workers**, gói miễn phí là đủ.
 
@@ -22,11 +22,7 @@ Bot chạy trên **Cloudflare Workers**, gói miễn phí là đủ.
    npm install
    npx wrangler login
    ```
-3. **Tạo kho lưu tạm (KV):**
-   ```sh
-   npx wrangler kv namespace create LONTON
-   ```
-   Chép `id` nó in ra vào `wrangler.toml` (chỗ `PASTE_KV_NAMESPACE_ID`). Sửa `BOT_USERNAME` thành tên bot của bạn (không có @).
+3. **Ghi tên bot:** trong `wrangler.toml`, sửa `BOT_USERNAME` thành tên bot của bạn (không có @). Kho lưu tour (Durable Object) tự được tạo khi deploy, không phải làm gì thêm.
 4. **Thêm bí mật:**
    ```sh
    npx wrangler secret put BOT_TOKEN        # dán token từ BotFather
@@ -49,7 +45,7 @@ Bot nhận vị trí trong nhóm khi có người gửi vị trí vào nhóm.
 
 ## Kiểm thử offline
 
-`npm test` chạy bot với KV và API Telegram giả, không cần mạng.
+`npm test` chạy bot với kho lưu và API Telegram giả, không cần mạng.
 
 ## Quyền riêng tư
 

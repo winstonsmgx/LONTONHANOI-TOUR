@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Your bot's username from @BotFather, without the @
-BOT_USERNAME = "YourLontonBot"
+BOT_USERNAME = "lontontour_bot"
 
 # Storage for running tours. Created automatically on the first deploy.
 [[durable_objects.bindings]]
